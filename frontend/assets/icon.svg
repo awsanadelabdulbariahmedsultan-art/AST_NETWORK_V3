@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#0b0f17"/>
-  <polygon points="64,16 106,40 106,88 64,112 22,88 22,40" fill="none" stroke="#d4af37" stroke-width="6"/>
-  <text x="64" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#d4af37">AST</text>
-</svg>
