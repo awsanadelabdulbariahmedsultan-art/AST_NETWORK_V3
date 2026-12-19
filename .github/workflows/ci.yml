@@ -1,0 +1,49 @@
+name: AST Network V3 CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Security check - ensure no .env committed
+        run: |
+          if [ -f ".env" ]; then
+            echo "ERROR: .env file must not be committed!"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high || true
+
+      - name: Compile smart contracts
+        run: npm run compile
+
+      - name: Run smart contract tests
+        run: npm test
+
+      - name: Validate backend JavaScript syntax
+        run: |
+          node --check backend/server.js
+          node --check backend/config.js
+          node --check backend/adapters/aggregator.js
+          node --check backend/adapters/binance.js
+          node --check backend/adapters/coinmarketcap.js
+          node --check backend/adapters/coingecko.js
+          node --check backend/adapters/coincap.js
+          node --check backend/routes/listing.js
