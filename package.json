@@ -1,7 +1,7 @@
 {
   "name": "ast-network-v3",
-  "version": "3.0.0",
-  "description": "AST Network V3 — Hardened Web3 Smart Contracts, Multi-Exchange Market Aggregator API, and Bilingual PWA Dashboard",
+  "version": "3.1.0",
+  "description": "AST Network V3 \u2014 Hardened Web3 Smart Contracts, Multi-Exchange Market Aggregator API, and Bilingual PWA Dashboard",
   "private": true,
   "engines": {
     "node": ">=18.0.0"

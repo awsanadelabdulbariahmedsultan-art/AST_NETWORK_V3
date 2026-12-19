@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ast-network-v3
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: npm run backend:start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://ast-network-v3.onrender.com
+      - key: AST_TOKEN_SYMBOL
+        value: AST
+      - key: AST_TOKEN_NAME
+        value: AST Network Token
+      - key: AST_MAX_SUPPLY
+        value: "1000000000"
+      - key: AST_CIRCULATING_SUPPLY
+        value: "250000000"
+      - key: CMC_API_KEY
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
