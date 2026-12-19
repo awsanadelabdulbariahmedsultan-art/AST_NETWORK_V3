@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "hardhat": "^2.22.18",
+    "hardhat": "^3.25.0",
     "prettier": "^3.4.2",
     "solhint": "^5.0.5"
   },
