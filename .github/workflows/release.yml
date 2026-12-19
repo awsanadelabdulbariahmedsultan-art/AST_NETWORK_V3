@@ -39,7 +39,7 @@ jobs:
           zip -r dist/AST_NETWORK_V3-web-pwa.zip frontend backend metadata docs package.json hardhat.config.js .env.example README.md LICENSE
 
       - name: Upload Web & PWA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-pwa
           path: dist/AST_NETWORK_V3-web-pwa.zip
@@ -79,7 +79,7 @@ jobs:
           fi
 
       - name: Upload Desktop artifact (${{ matrix.platform }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.platform }}
           path: dist-desktop/*
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload Android artifact
         if: steps.check_android.outputs.exists == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-apk
           path: dist-android/*.apk
@@ -164,7 +164,7 @@ jobs:
 
       - name: Upload iOS artifact
         if: steps.check_ios.outputs.exists == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ios-app
           path: dist-ios/*
