@@ -33,7 +33,7 @@
     "ws": "^8.18.0"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-toolbox": "^7.0.0",
     "hardhat": "^2.22.18",
     "prettier": "^3.4.2",
     "solhint": "^5.0.5"
