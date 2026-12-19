@@ -1,5 +1,13 @@
-const CACHE_NAME = "ast-network-v3-shell-v1";
-const SHELL_ASSETS = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.json", "/assets/icon.svg"];
+const CACHE_NAME = "ast-network-v3-shell-v3";
+const SHELL_ASSETS = [
+  "/",
+  "/index.html",
+  "/styles.css",
+  "/app.js",
+  "/manifest.json",
+  "/assets/icon-256.png",
+  "/assets/icon-512.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
