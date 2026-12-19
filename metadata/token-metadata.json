@@ -1,0 +1,25 @@
+{
+  "name": "AST Network Token",
+  "symbol": "AST",
+  "decimals": 18,
+  "description": "Utility and governance token for the AST Network V3 ecosystem.",
+  "website": "",
+  "explorer": "",
+  "logo": "",
+  "contracts": {
+    "ethereum": "",
+    "bsc": "",
+    "polygon": "",
+    "sepolia": "",
+    "bscTestnet": ""
+  },
+  "supply": {
+    "max": "1000000000",
+    "circulating": "250000000"
+  },
+  "listingEndpoints": {
+    "totalSupply": "/api/v1/supply/total",
+    "circulatingSupply": "/api/v1/supply/circulating",
+    "metadata": "/api/v1/metadata"
+  }
+}
