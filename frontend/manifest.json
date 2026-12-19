@@ -1,0 +1,17 @@
+{
+  "name": "AST Network V3",
+  "short_name": "AST Network",
+  "description": "Hardened Web3 Dashboard & Multi-Exchange Market Aggregator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
