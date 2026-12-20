@@ -1,9 +1,12 @@
-const CACHE_NAME = "ast-network-v3-shell-v3";
+const CACHE_NAME = "ast-network-v3-shell-v6";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
+  "/qr.js",
+  "/auth.js",
   "/app.js",
+  "/wallet-tools.js",
   "/manifest.json",
   "/assets/icon-256.png",
   "/assets/icon-512.png"
