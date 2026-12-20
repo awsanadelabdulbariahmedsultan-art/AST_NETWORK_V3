@@ -14,7 +14,7 @@ const SUPPORTED_NETWORKS = [
   { chainId: 11155111, hexId: "0xaa36a7", name: "Sepolia Testnet", symbol: "ETH", rpc: "https://rpc.sepolia.org", explorer: "https://sepolia.etherscan.io" },
   { chainId: 97, hexId: "0x61", name: "BSC Testnet", symbol: "tBNB", rpc: "https://data-seed-prebsc-1-s1.binance.org:8545", explorer: "https://testnet.bscscan.com" },
   { chainId: 80002, hexId: "0x13882", name: "Polygon Amoy", symbol: "POL", rpc: "https://rpc-amoy.polygon.technology", explorer: "https://amoy.polygonscan.com" },
-  { chainId: 1337, hexId: "0x539", name: "Besu QBFT (Private)", symbol: "AST", rpc: "http://127.0.0.1:8545", explorer: "" }
+  { chainId: 9041993, hexId: "0x89f849", name: "AST Network (Private QBFT)", symbol: "AST", rpc: "http://127.0.0.1:8545", explorer: "" }
 ];
 
 // Standard CoinMarketCap / CoinGecko supply endpoints (plain numeric string)
