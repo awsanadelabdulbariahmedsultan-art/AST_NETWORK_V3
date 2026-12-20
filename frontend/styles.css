@@ -661,9 +661,14 @@ body {
 .tiny-btn { padding: 2px 6px; font-size: 0.85rem; }
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .quick-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 .quick-btn {
   display: flex;
