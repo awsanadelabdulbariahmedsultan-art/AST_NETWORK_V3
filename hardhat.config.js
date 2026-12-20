@@ -19,11 +19,11 @@ module.exports = {
   },
   networks: {
     hardhat: {
-      chainId: 31337
+      chainId: 39041993
     },
     localhost: {
       url: process.env.LOCAL_RPC_URL || "http://127.0.0.1:8545",
-      chainId: 31337
+      chainId: 39041993
     },
     sepolia: {
       url: process.env.SEPOLIA_RPC_URL || "",
@@ -57,7 +57,7 @@ module.exports = {
     },
     besu: {
       url: process.env.BESU_RPC_URL || "http://127.0.0.1:8545",
-      chainId: Number(process.env.BESU_CHAIN_ID || 1337),
+      chainId: Number(process.env.BESU_CHAIN_ID || 9041993),
       accounts
     }
   },
