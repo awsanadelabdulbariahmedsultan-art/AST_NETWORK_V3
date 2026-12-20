@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const path = require("path");
 const config = require("./config");
 const listingRoutes = require("./routes/listing");
+const authRoutes = require("./routes/auth");
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use("/api/", (req, res, next) => {
 });
 
 // API routes
+app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1", listingRoutes);
 
 // Serve PWA frontend statically
