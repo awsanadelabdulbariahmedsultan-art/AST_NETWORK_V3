@@ -17,6 +17,10 @@ const config = {
     coingeckoApiKey: process.env.COINGECKO_API_KEY || "",
     coincapBaseUrl: process.env.COINCAP_BASE_URL || "https://api.coincap.io/v2"
   },
+  supabase: {
+    url: (process.env.SUPABASE_URL || "").replace(/\/+$/, ""),
+    anonKey: process.env.SUPABASE_ANON_KEY || ""
+  },
   token: {
     symbol: process.env.AST_TOKEN_SYMBOL || "AST",
     name: process.env.AST_TOKEN_NAME || "AST Network Token",
