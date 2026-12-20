@@ -1,4 +1,4 @@
-const CACHE_NAME = "ast-network-v3-shell-v6";
+const CACHE_NAME = "ast-network-v3-shell-v7";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -7,14 +7,12 @@ const SHELL_ASSETS = [
   "/auth.js",
   "/app.js",
   "/wallet-tools.js",
-  "/manifest.json",
-  "/assets/icon-256.png",
-  "/assets/icon-512.png"
+  "/manifest.json"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -28,11 +26,21 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-First for HTML/CSS/JS so new Render deployments appear immediately
 self.addEventListener("fetch", (event) => {
-  if (event.request.url.includes("/api/")) {
+  const url = event.request.url;
+  if (url.includes("/api/") || event.request.method !== "GET") {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
