@@ -1,0 +1,96 @@
+name: Deploy Smart Contracts (Testnet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      network:
+        description: "Target public testnet"
+        required: true
+        type: choice
+        default: sepolia
+        options:
+          - sepolia
+          - bscTestnet
+          - polygonAmoy
+      ast_max_supply:
+        description: "AST max supply (whole tokens)"
+        required: false
+        type: string
+        default: "1000000000"
+      ast_circulating_supply:
+        description: "AST initial circulating supply (whole tokens)"
+        required: false
+        type: string
+        default: "250000000"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check required secrets
+        env:
+          HAS_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::error::Missing DEPLOYER_PRIVATE_KEY in GitHub Actions Secrets."
+            echo "Add it under: Settings -> Secrets and variables -> Actions -> New repository secret"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: |
+          npm install --include=optional
+          npm install --no-save @nomicfoundation/edr-linux-x64-gnu
+
+      - name: Compile smart contracts
+        run: npm run compile
+
+      - name: Deploy contracts to ${{ inputs.network }}
+        env:
+          DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || 'https://ethereum-sepolia-rpc.publicnode.com' }}
+          BSC_TESTNET_RPC_URL: ${{ secrets.BSC_TESTNET_RPC_URL || 'https://data-seed-prebsc-1-s1.binance.org:8545' }}
+          POLYGON_AMOY_RPC_URL: ${{ secrets.POLYGON_AMOY_RPC_URL || 'https://rpc-amoy.polygon.technology' }}
+          AST_MAX_SUPPLY: ${{ inputs.ast_max_supply }}
+          AST_CIRCULATING_SUPPLY: ${{ inputs.ast_circulating_supply }}
+          MULTISIG_OWNERS: ${{ secrets.MULTISIG_OWNERS }}
+          MULTISIG_REQUIRED_CONFIRMATIONS: "1"
+        run: |
+          npx hardhat run scripts/deploy.js --network "${{ inputs.network }}"
+
+      - name: Publish deployment summary
+        env:
+          TARGET_NETWORK: ${{ inputs.network }}
+        run: |
+          MANIFEST="deployments/${TARGET_NETWORK}.json"
+          if [ -f "$MANIFEST" ]; then
+            {
+              echo "## AST Network V3 — Testnet Deployment (\`${TARGET_NETWORK}\`)"
+              echo ""
+              echo '```json'
+              cat "\$MANIFEST"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Deployment manifest written to Job Summary."
+          else
+            echo "::warning::Manifest file not found at $MANIFEST"
+          fi
+
+      - name: Upload deployment manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ast-deployment-${{ inputs.network }}
+          path: deployments/${{ inputs.network }}.json
+          if-no-files-found: warn
+          retention-days: 90
