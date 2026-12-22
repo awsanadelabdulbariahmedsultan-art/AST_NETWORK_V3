@@ -1,0 +1,59 @@
+name: Deploy AST Network V3 Contracts
+
+on:
+  workflow_dispatch:
+    inputs:
+      network:
+        description: 'اختر الشبكة المستهدفة للنشر'
+        required: true
+        default: 'bscTestnet'
+        type: choice
+        options:
+          - besu
+          - bscTestnet
+          - bsc
+          - polygonAmoy
+          - polygon
+          - sepolia
+          - mainnet
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Compile Smart Contracts
+        run: npx hardhat compile
+
+      - name: Deploy Contracts to ${{ github.event.inputs.network }}
+        env:
+          DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          BESU_RPC_URL: ${{ secrets.BESU_RPC_URL }}
+          BESU_CHAIN_ID: "9041993"
+          BSC_MAINNET_RPC_URL: ${{ secrets.BSC_MAINNET_RPC_URL }}
+          BSC_TESTNET_RPC_URL: ${{ secrets.BSC_TESTNET_RPC_URL }}
+          POLYGON_MAINNET_RPC_URL: ${{ secrets.POLYGON_MAINNET_RPC_URL }}
+          POLYGON_AMOY_RPC_URL: ${{ secrets.POLYGON_AMOY_RPC_URL }}
+          ETH_MAINNET_RPC_URL: ${{ secrets.ETH_MAINNET_RPC_URL }}
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+          MULTISIG_OWNERS: ${{ secrets.MULTISIG_OWNERS }}
+          MULTISIG_REQUIRED_CONFIRMATIONS: ${{ secrets.MULTISIG_REQUIRED_CONFIRMATIONS || '2' }}
+          CHAINLINK_XAU_USD_FEED: ${{ secrets.CHAINLINK_XAU_USD_FEED }}
+        run: npx hardhat run scripts/deploy.js --network ${{ github.event.inputs.network }}
+
+      - name: Upload Deployment Manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployments-${{ github.event.inputs.network }}
+          path: deployments/${{ github.event.inputs.network }}.json
