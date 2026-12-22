@@ -16,6 +16,19 @@ on:
           - bsc
           - polygon
           - mainnet
+      mode:
+        description: "وضع النشر: full (الكل) أو remaining (العقدين المتبقيين فقط)"
+        required: true
+        type: choice
+        default: remaining
+        options:
+          - remaining
+          - full
+      existing_multisig:
+        description: "عنوان ASTMultiSig المنشور مسبقاً (مطلوب عند اختيار remaining)"
+        required: false
+        type: string
+        default: ""
       ast_max_supply:
         description: "AST max supply (whole tokens)"
         required: false
@@ -42,13 +55,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check required secrets
+      - name: Check required secrets & inputs
         env:
           HAS_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY != '' }}
+          MODE: ${{ inputs.mode }}
+          EXISTING_MS: ${{ inputs.existing_multisig }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then
             echo "::error::Missing DEPLOYER_PRIVATE_KEY in GitHub Actions Secrets."
             echo "Add it under: Settings -> Secrets and variables -> Actions -> New repository secret"
+            exit 1
+          fi
+          if [ "$MODE" = "remaining" ] && [ -z "$EXISTING_MS" ]; then
+            echo "::error::Please enter existing_multisig address when mode is 'remaining'."
             exit 1
           fi
 
@@ -60,7 +79,7 @@ jobs:
       - name: Compile smart contracts
         run: npm run compile
 
-      - name: Deploy contracts to ${{ inputs.network }}
+      - name: Deploy contracts to ${{ inputs.network }} (${{ inputs.mode }})
         env:
           DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
           BESU_RPC_URL: ${{ secrets.BESU_RPC_URL }}
@@ -76,8 +95,14 @@ jobs:
           MULTISIG_OWNERS: ${{ secrets.MULTISIG_OWNERS }}
           MULTISIG_REQUIRED_CONFIRMATIONS: ${{ secrets.MULTISIG_REQUIRED_CONFIRMATIONS || '2' }}
           CHAINLINK_XAU_USD_FEED: ${{ secrets.CHAINLINK_XAU_USD_FEED }}
+          EXISTING_MULTISIG: ${{ inputs.existing_multisig }}
+          MODE: ${{ inputs.mode }}
         run: |
-          npx hardhat run scripts/deploy.js --network "${{ inputs.network }}"
+          if [ "$MODE" = "remaining" ]; then
+            npx hardhat run scripts/deploy-remaining.js --network "${{ inputs.network }}"
+          else
+            npx hardhat run scripts/deploy.js --network "${{ inputs.network }}"
+          fi
 
       - name: Publish deployment summary
         env:
