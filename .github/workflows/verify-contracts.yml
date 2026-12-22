@@ -1,29 +1,11 @@
-name: Verify AST Network V3 Contracts
+name: Export Etherscan Standard-Input-JSON
 
 on:
   workflow_dispatch:
-    inputs:
-      network:
-        description: "الشبكة المستهدفة للتوثيق"
-        required: true
-        default: "sepolia"
-        type: choice
-        options:
-          - sepolia
 
 jobs:
-  verify:
+  export-json:
     runs-on: ubuntu-latest
-    env:
-      ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
-      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || 'https://ethereum-sepolia-rpc.publicnode.com' }}
-      MULTISIG_OWNERS: ${{ secrets.MULTISIG_OWNERS }}
-      MULTISIG_REQUIRED_CONFIRMATIONS: ${{ secrets.MULTISIG_REQUIRED_CONFIRMATIONS }}
-      CHAINLINK_XAU_USD_FEED: ${{ secrets.CHAINLINK_XAU_USD_FEED }}
-      AST_TOKEN_NAME: "AST Network Token"
-      AST_TOKEN_SYMBOL: "AST"
-      AST_MAX_SUPPLY: "1000000000"
-      AST_CIRCULATING_SUPPLY: "250000000"
 
     steps:
       - name: Checkout repository
@@ -34,13 +16,6 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check ETHERSCAN_API_KEY
-        run: |
-          if [ -z "$ETHERSCAN_API_KEY" ]; then
-            echo "::error::ETHERSCAN_API_KEY secret is missing!"
-            exit 1
-          fi
-
       - name: Install dependencies
         run: |
           npm install --legacy-peer-deps
@@ -49,74 +24,25 @@ jobs:
       - name: Compile contracts
         run: npx hardhat compile
 
-      - name: Verify all 6 Sepolia contracts
+      - name: Extract Standard-Input-Json files
         run: |
-          cat << 'EOF' > verify-sepolia.js
-          const hre = require("hardhat");
-
-          async function verifyOne(name, address, constructorArguments) {
-            console.log(`\n=== Verifying ${name} (${address}) ===`);
-            try {
-              await hre.run("verify:verify", {
-                address,
-                constructorArguments,
-              });
-              console.log(`✅ ${name} verified successfully!`);
-            } catch (err) {
-              const msg = String(err?.message || err);
-              if (msg.toLowerCase().includes("already verified")) {
-                console.log(`✅ ${name} is already verified.`);
-              } else {
-                console.log(`⚠️ ${name} verification failed: ${msg}`);
-              }
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = path.join("artifacts", "build-info");
+            const outDir = "etherscan-json";
+            fs.mkdirSync(outDir, { recursive: true });
+            const files = fs.readdirSync(dir).filter(f => f.endsWith(".json"));
+            for (const file of files) {
+              const data = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+              const inputJson = JSON.stringify(data.input);
+              fs.writeFileSync(path.join(outDir, "standard-input-" + file), inputJson);
+              console.log("Exported: standard-input-" + file, "solc:", data.solcLongVersion);
             }
-          }
+          '
 
-          async function main() {
-            const deployer = "0x2fE84De6d1A7dE256b24e886c5a353af6CEFd663";
-            const multiSig = "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd";
-            const token = "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd";
-            const oracle = "0x8bDedD82A0c22436A7052244801d92dAf31d9412";
-            const treasury = "0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4";
-            const vaults = "0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108";
-            const collection = "0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3";
-
-            const ownersEnv = (process.env.MULTISIG_OWNERS || "")
-              .split(",")
-              .map((s) => s.trim())
-              .filter(Boolean);
-            const owners = ownersEnv.length > 0 ? ownersEnv : [deployer];
-            const required = Math.min(
-              Number(process.env.MULTISIG_REQUIRED_CONFIRMATIONS || 1),
-              owners.length
-            );
-
-            const feedAddr = process.env.CHAINLINK_XAU_USD_FEED || deployer;
-            const maxSupply = hre.ethers.parseEther(process.env.AST_MAX_SUPPLY || "1000000000");
-            const initialSupply = hre.ethers.parseEther(process.env.AST_CIRCULATING_SUPPLY || "250000000");
-
-            await verifyOne("ASTMultiSig", multiSig, [owners, required]);
-            await verifyOne("ASTToken", token, [
-              process.env.AST_TOKEN_NAME || "AST Network Token",
-              process.env.AST_TOKEN_SYMBOL || "AST",
-              maxSupply,
-              initialSupply,
-              multiSig,
-            ]);
-            await verifyOne("GoldPriceOracle", oracle, [feedAddr, 3600, multiSig]);
-            await verifyOne("ASTGoldTreasury", treasury, [oracle, multiSig]);
-            await verifyOne("ASTVaultsManager", vaults, [multiSig]);
-            await verifyOne("ASACollection", collection, [
-              "AST Certified Assets",
-              "ASA",
-              multiSig,
-            ]);
-          }
-
-          main().catch((err) => {
-            console.error(err);
-            process.exitCode = 1;
-          });
-          EOF
-          npx hardhat run verify-sepolia.js --network "${{ inputs.network }}"
-          rm -f verify-sepolia.js
+      - name: Upload Standard-Input-JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: etherscan-standard-input-json
+          path: etherscan-json/*.json
