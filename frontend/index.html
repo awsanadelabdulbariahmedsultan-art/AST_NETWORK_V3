@@ -302,6 +302,7 @@
             <div class="inline-row">
               <button id="assets-connect-btn" class="btn-gold" type="button">ربط محفظة Web3</button>
               <button id="assets-switch-net-btn" class="btn-outline-sm" type="button">تبديل الشبكة</button>
+              <button id="add-ast-mm-btn" class="btn-outline-sm" type="button" onclick="addAstToMetaMaskDirect()">إضافة AST لـ MetaMask</button>
             </div>
           </div>
           <div class="kv-row"><span id="a-max">الحد الأقصى للمعروض</span><strong id="a-max-val">9,041,993,000 AST</strong></div>
@@ -549,6 +550,35 @@
   <script src="auth.js"></script>
   <script src="app.js"></script>
   <script src="wallet-tools.js"></script>
-  <script src="ast-metamask.js"></script>
+  <script>
+    async function addAstToMetaMaskDirect() {
+      if (!window.ethereum) {
+        alert("افتح الموقع داخل متصفح محفظة MetaMask لإضافة AST مع الشعار.");
+        return;
+      }
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: "0xaa36a7" }]
+        });
+      } catch (e) {}
+      try {
+        await window.ethereum.request({
+          method: "wallet_watchAsset",
+          params: {
+            type: "ERC20",
+            options: {
+              address: "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+              symbol: "AST",
+              decimals: 18,
+              image: window.location.origin + "/assets/icon-256.png"
+            }
+          }
+        });
+      } catch (err) {
+        alert("تعذرت الإضافة: " + (err && err.message ? err.message : err));
+      }
+    }
+  </script>
 </body>
 </html>
