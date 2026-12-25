@@ -9,6 +9,90 @@
   <link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .disc-subtabs { margin-bottom: 12px; }
+    .disc-panel { display: none; }
+    .disc-panel.active { display: block; }
+    .bridge-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.22);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .bridge-route-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .bridge-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #d4af37;
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.35);
+    }
+    .bridge-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 13px;
+    }
+    .bridge-kv:last-child { border-bottom: none; }
+    .dev-copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+    }
+    .dev-copy-row:last-child { border-bottom: none; }
+    .dev-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e6edf3;
+      font-size: 11px;
+      word-break: break-all;
+    }
+    .dev-copy-btn {
+      background: rgba(212,175,55,0.12);
+      color: #d4af37;
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dev-copy-btn:hover { background: rgba(212,175,55,0.22); }
+    .listing-out {
+      margin-top: 10px;
+      background: #080c14;
+      border: 1px solid rgba(22,199,132,0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #16c784;
+      white-space: pre-wrap;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+    .btn-disabled-preview {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
 <body>
   <!-- Sticky Top Header -->
@@ -180,42 +264,176 @@
       </div>
     </section>
 
-    <!-- TAB 4: DISCOVER (اكتشف / العقود والخدمات) -->
+    <!-- TAB 4: DISCOVER (اكتشف / المنظومة + الجسر + بوابة المطورين) -->
     <section id="view-discover" class="view">
-      <div class="card">
-        <h2 id="disc-title">منظومة AST Network الذكية</h2>
-        <div class="feature-grid">
-          <div class="feat-card">
-            <div class="feat-head">🪙 ASTToken.sol</div>
-            <p class="muted small" id="feat-token">ERC-20 مع حد أقصى ثابت 9,041,993,000 AST، وحرق، وإيقاف طارئ، ودعم Permit (رسوم تحويل 0%).</p>
-            <div class="kv-mini"><span>Max Supply</span><strong>9,041,993,000 AST</strong></div>
-          </div>
-          <div class="feat-card">
-            <div class="feat-head">🥇 ASTGoldTreasury.sol</div>
-            <p class="muted small" id="feat-gold">سجل إثبات الاحتياطي الذهبي (PoR) مرتبط بأوراكل Chainlink XAU/USD.</p>
-            <div class="kv-mini"><span id="lbl-res-oz">الاحتياطي المسجل</span><strong id="disc-gold-oz">0 oz</strong></div>
-          </div>
-          <div class="feat-card">
-            <div class="feat-head">🏦 ASTVaultsManager.sol</div>
-            <p class="muted small" id="feat-vaults">خزائن مقيدة زمنياً (Time-Locked Vaults) محمية بـ ReentrancyGuard وSafeERC20.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-head">🖼 ASACollection.sol</div>
-            <p class="muted small" id="feat-nft">مجموعة NFT (ERC-721 + URIStorage) لشهادات الأصول والأعمال الموثقة.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-head">🔐 ASTMultiSig.sol</div>
-            <p class="muted small" id="feat-ms">محفظة حوكمة متعددة التوقيع (M-of-N) لحماية صلاحيات الخزينة والإصدار.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-head">📡 APIs للإدراج والبيانات</div>
-            <div class="api-links">
-              <a href="/api/v1/supply/total" target="_blank">/supply/total</a>
-              <a href="/api/v1/supply/circulating" target="_blank">/supply/circulating</a>
-              <a href="/api/v1/metadata" target="_blank">/metadata</a>
-              <a href="/api/v1/market/summary" target="_blank">/market/summary</a>
+      <div class="subtab-strip disc-subtabs" id="discover-subtabs" role="tablist">
+        <button class="subtab active" data-dsub="ecosystem" type="button">المنظومة</button>
+        <button class="subtab" data-dsub="bridge" type="button">الجسر (Bridge)</button>
+        <button class="subtab" data-dsub="developers" type="button">بوابة المطورين</button>
+      </div>
+
+      <!-- Subtab 4.1: Ecosystem (original 6 contracts intact) -->
+      <div class="disc-panel active" data-dpanel="ecosystem">
+        <div class="card">
+          <h2 id="disc-title">منظومة AST Network الذكية</h2>
+          <div class="feature-grid">
+            <div class="feat-card">
+              <div class="feat-head">🪙 ASTToken.sol</div>
+              <p class="muted small" id="feat-token">ERC-20 مع حد أقصى ثابت 9,041,993,000 AST، وحرق، وإيقاف طارئ، ودعم Permit (رسوم تحويل 0%).</p>
+              <div class="kv-mini"><span>Max Supply</span><strong>9,041,993,000 AST</strong></div>
+            </div>
+            <div class="feat-card">
+              <div class="feat-head">🥇 ASTGoldTreasury.sol</div>
+              <p class="muted small" id="feat-gold">سجل إثبات الاحتياطي الذهبي (PoR) مرتبط بأوراكل Chainlink XAU/USD.</p>
+              <div class="kv-mini"><span id="lbl-res-oz">الاحتياطي المسجل</span><strong id="disc-gold-oz">0 oz</strong></div>
+            </div>
+            <div class="feat-card">
+              <div class="feat-head">🏦 ASTVaultsManager.sol</div>
+              <p class="muted small" id="feat-vaults">خزائن مقيدة زمنياً (Time-Locked Vaults) محمية بـ ReentrancyGuard وSafeERC20.</p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-head">🖼 ASACollection.sol</div>
+              <p class="muted small" id="feat-nft">مجموعة NFT (ERC-721 + URIStorage) لشهادات الأصول والأعمال الموثقة.</p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-head">🔐 ASTMultiSig.sol</div>
+              <p class="muted small" id="feat-ms">محفظة حوكمة متعددة التوقيع (M-of-N) لحماية صلاحيات الخزينة والإصدار.</p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-head">📡 APIs للإدراج والبيانات</div>
+              <div class="api-links">
+                <a href="/api/v1/supply/total" target="_blank">/supply/total</a>
+                <a href="/api/v1/supply/circulating" target="_blank">/supply/circulating</a>
+                <a href="/api/v1/metadata" target="_blank">/metadata</a>
+                <a href="/api/v1/market/summary" target="_blank">/market/summary</a>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Subtab 4.2: Hyperlane Bridge Preview -->
+      <div class="disc-panel" data-dpanel="bridge">
+        <div class="card">
+          <div class="sec-head">
+            <h2>جسر AST متعدد الشبكات</h2>
+            <span class="bridge-badge">معاينة • Hyperlane</span>
+          </div>
+          <p class="muted small">
+            معمارية <strong>Collateral ← Synthetic</strong> عبر <code>ASTBridgeFeeRouter</code>: تبقى ضريبة تحويل <strong>ASTToken = 0%</strong>، وتُوجَّه رسوم الجسر (<strong>0.20%</strong> بحد أقصى 1%) تلقائيًا إلى <code>ASTMultiSig</code>.
+          </p>
+
+          <div class="bridge-box">
+            <div class="bridge-route-row">
+              <span class="muted small">من الشبكة</span>
+              <strong>AST Network (9041993)</strong>
+            </div>
+            <div class="bridge-route-row">
+              <label class="muted small" for="bridge-dest-chain">إلى الشبكة</label>
+              <select id="bridge-dest-chain" class="asset-select">
+                <option value="8453">Base (الأقل رسومًا)</option>
+                <option value="42161">Arbitrum One</option>
+                <option value="56">BNB Chain</option>
+                <option value="137">Polygon</option>
+                <option value="1">Ethereum Mainnet</option>
+              </select>
+            </div>
+            <label class="field-label" for="bridge-amount">كمية AST للعبور</label>
+            <input id="bridge-amount" class="swap-input" type="number" min="0" step="any" value="1000" placeholder="0.00" />
+          </div>
+
+          <div class="bridge-box">
+            <div class="bridge-kv">
+              <span class="muted">المبلغ الإجمالي</span>
+              <strong id="br-gross">1,000.00 AST</strong>
+            </div>
+            <div class="bridge-kv">
+              <span class="muted">رسوم الجسر (0.20% ← ASTMultiSig)</span>
+              <strong id="br-fee" style="color:#d4af37;">2.00 AST</strong>
+            </div>
+            <div class="bridge-kv">
+              <span class="muted">الصافي المستلَم على الوجهة (1:1)</span>
+              <strong id="br-net" style="color:#16c784;">998.00 wAST</strong>
+            </div>
+            <div class="bridge-kv">
+              <span class="muted">ضريبة تحويل ASTToken</span>
+              <strong style="color:#16c784;">0%</strong>
+            </div>
+            <div class="bridge-kv">
+              <span class="muted">حالة العقد الحي</span>
+              <span class="muted tiny">بانتظار إطلاق شبكة 9041993</span>
+            </div>
+          </div>
+
+          <button class="btn-gold full section-gap btn-disabled-preview" type="button" disabled>
+            تفعيل الجسر بعد إطلاق الشبكة الرئيسية (9041993)
+          </button>
+          <p class="muted tiny center section-gap-sm">
+            هذه الواجهة حاسبة معاينة حقيقية لقواعد <code>ASTBridgeFeeRouter.sol</code> ولا ترسل أي معاملة مالية قبل نشر عقود Hyperlane المدققة.
+          </p>
+        </div>
+      </div>
+
+      <!-- Subtab 4.3: Developer & Listing Hub -->
+      <div class="disc-panel" data-dpanel="developers">
+        <div class="card">
+          <div class="sec-head">
+            <h2>بوابة المطورين والإدراج</h2>
+            <span class="bridge-badge">EVM Cancun</span>
+          </div>
+          <p class="muted small">
+            متوافقة 100% مع <strong>Hardhat / Foundry / Remix</strong> و <code>Solidity 0.8.28</code>. نشر العقود الأساسية مفتوح للمطورين بأقل تكلفة غاز.
+          </p>
+
+          <div class="bridge-box">
+            <div class="bridge-kv"><span>اسم الشبكة الرئيسية</span><strong>AST Network (Besu QBFT)</strong></div>
+            <div class="bridge-kv"><span>Chain ID</span><strong>9041993 (<code>0x89f849</code>)</strong></div>
+            <div class="bridge-kv"><span>EVM Version</span><strong>Cancun / Solidity 0.8.28</strong></div>
+            <div class="bridge-kv"><span>RPC (قريبًا)</span><span class="muted tiny mono">rpc.&lt;domain&gt;</span></div>
+            <div class="bridge-kv"><span>Explorer (قريبًا)</span><span class="muted tiny mono">explorer.&lt;domain&gt;</span></div>
+          </div>
+
+          <h3 class="section-gap" style="font-size:14px;">العقود الموثّقة حيًا (Ethereum Sepolia — Exact Match)</h3>
+          <div class="bridge-box" id="dev-verified-contracts">
+            <div class="dev-copy-row">
+              <div><strong>ASTToken</strong><div class="dev-addr">0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd">نسخ</button>
+            </div>
+            <div class="dev-copy-row">
+              <div><strong>ASTMultiSig</strong><div class="dev-addr">0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd">نسخ</button>
+            </div>
+            <div class="dev-copy-row">
+              <div><strong>GoldPriceOracle</strong><div class="dev-addr">0x8bDedD82A0c22436A7052244801d92dAf31d9412</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0x8bDedD82A0c22436A7052244801d92dAf31d9412">نسخ</button>
+            </div>
+            <div class="dev-copy-row">
+              <div><strong>ASTGoldTreasury</strong><div class="dev-addr">0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4">نسخ</button>
+            </div>
+            <div class="dev-copy-row">
+              <div><strong>ASTVaultsManager</strong><div class="dev-addr">0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108">نسخ</button>
+            </div>
+            <div class="dev-copy-row">
+              <div><strong>ASACollection</strong><div class="dev-addr">0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3</div></div>
+              <button class="dev-copy-btn" type="button" data-copy="0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3">نسخ</button>
+            </div>
+          </div>
+
+          <h3 class="section-gap" style="font-size:14px;">تجهيز طلب إدراج مشروع / رمز</h3>
+          <form id="dev-listing-form" class="auth-form" style="margin-top:8px;">
+            <input id="dl-name" class="input-box" type="text" placeholder="اسم المشروع أو العملة" required />
+            <input id="dl-symbol" class="input-box" type="text" maxlength="12" placeholder="الرمز (Symbol مثل ABC)" required />
+            <input id="dl-addr" class="input-box mono" type="text" placeholder="عنوان العقد الذكي 0x..." required />
+            <select id="dl-tier" class="input-box">
+              <option value="standard">إدراج أساسي (مراجعة مجانية)</option>
+              <option value="verified">توثيق وإدراج مميّز (عبر ASTMultiSig)</option>
+            </select>
+            <button class="btn-gold full" type="submit">توليد ملف طلب الإدراج (JSON)</button>
+          </form>
+          <div id="dl-output" class="listing-out hidden"></div>
+          <button id="dl-copy-btn" class="btn-outline full section-gap-sm hidden" type="button">نسخ JSON لإرساله لفريق AST Network</button>
         </div>
       </div>
     </section>
@@ -579,6 +797,102 @@
         alert("تعذرت الإضافة: " + (err && err.message ? err.message : err));
       }
     }
+  </script>
+  <script>
+    (function () {
+      // Discover subtabs (Ecosystem / Bridge / Developers)
+      const discBtns = document.querySelectorAll("#discover-subtabs [data-dsub]");
+      const discPanels = document.querySelectorAll("[data-dpanel]");
+      discBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-dsub");
+          discBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          discPanels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-dpanel") === target); });
+        });
+      });
+
+      // Live Bridge 0.20% fee calculator (matches ASTBridgeFeeRouter.sol)
+      const amtInput = document.getElementById("bridge-amount");
+      const brGross = document.getElementById("br-gross");
+      const brFee = document.getElementById("br-fee");
+      const brNet = document.getElementById("br-net");
+      function updateBridgeCalc() {
+        if (!amtInput || !brGross || !brFee || !brNet) return;
+        const val = Math.max(0, parseFloat(amtInput.value) || 0);
+        const fee = val * 0.002; // 20 bps / 10000
+        const net = val - fee;
+        const fmt = function (n) {
+          return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        };
+        brGross.textContent = fmt(val) + " AST";
+        brFee.textContent = fmt(fee) + " AST";
+        brNet.textContent = fmt(net) + " wAST";
+      }
+      if (amtInput) {
+        amtInput.addEventListener("input", updateBridgeCalc);
+        updateBridgeCalc();
+      }
+
+      // Copy buttons for verified Sepolia contracts
+      document.querySelectorAll(".dev-copy-btn[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          const text = btn.getAttribute("data-copy");
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = btn.textContent;
+            btn.textContent = "تم النسخ ✓";
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          } catch (e) {
+            prompt("انسخ العنوان:", text);
+          }
+        });
+      });
+
+      // Client-side Listing JSON generator (no fake server submission)
+      const form = document.getElementById("dev-listing-form");
+      const out = document.getElementById("dl-output");
+      const copyOutBtn = document.getElementById("dl-copy-btn");
+      let lastJson = "";
+      if (form && out && copyOutBtn) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = (document.getElementById("dl-name").value || "").trim();
+          const symbol = (document.getElementById("dl-symbol").value || "").trim().toUpperCase();
+          const address = (document.getElementById("dl-addr").value || "").trim();
+          const tier = document.getElementById("dl-tier").value;
+          if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
+            out.classList.remove("hidden");
+            out.style.color = "#ff6b6b";
+            out.textContent = "يرجى إدخال عنوان عقد EVM صحيح مكوّن من 42 خانة يبدأ بـ 0x.";
+            copyOutBtn.classList.add("hidden");
+            return;
+          }
+          const payload = {
+            network: "AST Network (Chain ID 9041993)",
+            projectName: name,
+            symbol: symbol,
+            contractAddress: address,
+            listingTier: tier,
+            createdAt: new Date().toISOString()
+          };
+          lastJson = JSON.stringify(payload, null, 2);
+          out.style.color = "#16c784";
+          out.textContent = lastJson;
+          out.classList.remove("hidden");
+          copyOutBtn.classList.remove("hidden");
+        });
+        copyOutBtn.addEventListener("click", async function () {
+          if (!lastJson) return;
+          try {
+            await navigator.clipboard.writeText(lastJson);
+            copyOutBtn.textContent = "تم نسخ طلب JSON ✓";
+            setTimeout(function () { copyOutBtn.textContent = "نسخ JSON لإرساله لفريق AST Network"; }, 1600);
+          } catch (e) {
+            prompt("انسخ JSON:", lastJson);
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
