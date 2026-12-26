@@ -9,7 +9,7 @@ const THIRDWEB_CLIENT_ID =
   import.meta.env.VITE_THIRDWEB_CLIENT_ID || "7d48e269d5dac35f55ba4d6bbf69b3f5";
 
 const AST_TOKEN_SEPOLIA = "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd";
-const AST_LOGO_URL = "https://ast-network-v3.onrender.com/assets/icon-256.png";
+const AST_LOGO_URL = "/icon-256.png";
 const MAIN_APP_URL = "https://ast-network-v3.onrender.com";
 
 const client = createThirdwebClient({
