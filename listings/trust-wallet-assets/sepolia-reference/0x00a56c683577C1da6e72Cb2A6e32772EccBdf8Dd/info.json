@@ -1,0 +1,11 @@
+{
+  "name": "AST Network Token",
+  "type": "ERC20",
+  "symbol": "AST",
+  "decimals": 18,
+  "website": "https://app.astnetwork.online",
+  "description": "AST Network Token (AST) deployed and Exact Match verified on Ethereum Sepolia testnet (0% transfer tax, 9,041,993,000 fixed supply).",
+  "explorer": "https://sepolia.etherscan.io/token/0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+  "status": "active",
+  "id": "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd"
+}
