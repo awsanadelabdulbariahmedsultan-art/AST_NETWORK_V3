@@ -93,6 +93,108 @@
       cursor: not-allowed;
     }
   </style>
+  <style>
+    .wp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .wp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.22);
+      color: #f3f6fa;
+      cursor: pointer;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .wp-item:hover {
+      background: rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.55);
+    }
+    .wp-left { display: flex; align-items: center; gap: 10px; }
+    .wp-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #0b0f17;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .wp-tag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #16c784;
+      background: rgba(22,199,132,0.12);
+      border: 1px solid rgba(22,199,132,0.35);
+      white-space: nowrap;
+    }
+    .wp-tag-gold {
+      color: #d4af37;
+      background: rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.35);
+    }
+    .wp-section-lbl {
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #9aa4b2;
+      font-weight: 600;
+    }
+    .wp-empty {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(212,175,55,0.08);
+      border: 1px dashed rgba(212,175,55,0.35);
+      font-size: 12px;
+      color: #e6edf3;
+      line-height: 1.5;
+    }
+    .wp-status {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 18px;
+    }
+    .wp-grid-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .wp-deep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #e6edf3;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .wp-deep:hover { border-color: rgba(212,175,55,0.5); color: #d4af37; }
+    .wp-wc-soon {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #9aa4b2;
+    }
+  </style>
 </head>
 <body>
   <!-- Sticky Top Header -->
@@ -659,6 +761,7 @@
         <div class="auth-preview">
           <button id="auth-google-btn" class="btn-outline full" type="button">🌐 المتابعة عبر Google (Supabase OAuth)</button>
           <button id="modal-wallet-btn" class="btn-outline full" type="button">🦊 ربط محفظة Web3 (MetaMask)</button>
+      <a href="https://connect.astnetwork.online" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;padding:10px 14px;margin-top:8px;border-radius:12px;background:rgba(212,175,55,0.14);border:1px solid rgba(212,175,55,0.45);color:#d4af37;font-weight:700;font-size:13px;text-decoration:none;">دخول بالبريد أو Google (محفظة مدمجة) ←</a>
         </div>
       </div>
     </div>
@@ -770,18 +873,19 @@
   <script src="wallet-tools.js"></script>
   <script>
     async function addAstToMetaMaskDirect() {
-      if (!window.ethereum) {
+      const _prov = window.astActiveProvider || window.ethereum;
+      if (!_prov) {
         alert("افتح الموقع داخل متصفح محفظة MetaMask لإضافة AST مع الشعار.");
         return;
       }
       try {
-        await window.ethereum.request({
+        await _prov.request({
           method: "wallet_switchEthereumChain",
           params: [{ chainId: "0xaa36a7" }]
         });
       } catch (e) {}
       try {
-        await window.ethereum.request({
+        await _prov.request({
           method: "wallet_watchAsset",
           params: {
             type: "ERC20",
@@ -892,6 +996,271 @@
           }
         });
       }
+    })();
+  </script>
+  <!-- EIP-6963 Multi-Wallet Picker Modal -->
+  <div id="ast-wallet-picker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wp-title">
+    <div class="modal-card">
+      <div class="sec-head">
+        <h3 id="wp-title">اختر المحفظة (EIP-6963)</h3>
+        <button id="wp-close-btn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="muted tiny">يكتشف التطبيق تلقائيًا كل المحافظ المثبتة في متصفحك (MetaMask، Rabby، Trust Wallet، OKX، Binance Web3، Coinbase، SafePal، Bitget وغيرها) دون حفظ أي مفاتيح خاصة.</p>
+
+      <div class="wp-section-lbl">المحافظ المكتشفة في متصفحك الآن</div>
+      <div id="wp-detected-list" class="wp-list"></div>
+
+      <div id="wp-mobile-section" class="hidden">
+        <div class="wp-section-lbl">فتح التطبيق داخل محفظة الجوال</div>
+        <div class="wp-grid-links">
+          <a id="wp-link-mm" class="wp-deep" href="#" rel="noopener">🦊 MetaMask</a>
+          <a id="wp-link-tw" class="wp-deep" href="#" rel="noopener">🛡 Trust Wallet</a>
+          <a id="wp-link-cb" class="wp-deep" href="#" rel="noopener">🔵 Coinbase Wallet</a>
+          <a id="wp-link-okx" class="wp-deep" href="#" rel="noopener">⚫ OKX Web3</a>
+        </div>
+        <button id="wp-copy-url-btn" class="btn-outline full section-gap-sm" type="button">نسخ رابط التطبيق لفتحه داخل أي محفظة</button>
+      </div>
+
+      <div class="wp-wc-soon">
+        <span>WalletConnect QR (500+ محفظة)</span>
+        <span class="wp-tag wp-tag-gold">بانتظار صيانة Reown</span>
+      </div>
+
+      <div id="wp-status" class="wp-status muted"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const discovered = new Map(); // uuid -> { info, provider }
+      window.astEip6963Providers = discovered;
+      window.astActiveProvider = window.astActiveProvider || null;
+
+      window.addEventListener("eip6963:announceProvider", function (event) {
+        const detail = event && event.detail;
+        if (!detail || !detail.info || !detail.provider) return;
+        const key = detail.info.uuid || detail.info.rdns || detail.info.name;
+        discovered.set(key, detail);
+        const modal = document.getElementById("ast-wallet-picker-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+          renderWalletPicker();
+        }
+      });
+
+      function requestProviders() {
+        try {
+          window.dispatchEvent(new Event("eip6963:requestProvider"));
+        } catch (e) {}
+      }
+      requestProviders();
+
+      const modal = document.getElementById("ast-wallet-picker-modal");
+      const listEl = document.getElementById("wp-detected-list");
+      const statusEl = document.getElementById("wp-status");
+      const mobileSec = document.getElementById("wp-mobile-section");
+      const closeBtn = document.getElementById("wp-close-btn");
+      const copyUrlBtn = document.getElementById("wp-copy-url-btn");
+
+      function shortAddr(addr) {
+        if (!addr || addr.length < 10) return addr || "";
+        return addr.slice(0, 6) + "..." + addr.slice(-4);
+      }
+
+      function nativeSymbol(chainHex) {
+        const id = parseInt(chainHex || "0x1", 16);
+        if (id === 56 || id === 97) return "BNB";
+        if (id === 137 || id === 80002) return "MATIC";
+        if (id === 9041993) return "AST";
+        if (id === 11155111) return "SepoliaETH";
+        return "ETH";
+      }
+
+      function setStatus(msg, color) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.style.color = color || "#9aa4b2";
+      }
+
+      function buildMobileLinks() {
+        const rawUrl = window.location.href;
+        const hostPath = rawUrl.replace(/^https?:\/\//, "");
+        const encoded = encodeURIComponent(rawUrl);
+        const mm = document.getElementById("wp-link-mm");
+        const tw = document.getElementById("wp-link-tw");
+        const cb = document.getElementById("wp-link-cb");
+        const okx = document.getElementById("wp-link-okx");
+        if (mm) mm.href = "https://metamask.app.link/dapp/" + hostPath;
+        if (tw) tw.href = "https://link.trustwallet.com/open_url?coin_id=60&url=" + encoded;
+        if (cb) cb.href = "https://go.cb-w.com/dapp?cb_url=" + encoded;
+        if (okx) okx.href = "okx://wallet/dapp/url?dappUrl=" + encoded;
+      }
+
+      async function connectWithProvider(provider, label) {
+        setStatus("جارٍ طلب الموافقة من " + label + "...", "#d4af37");
+        try {
+          const accounts = await provider.request({ method: "eth_requestAccounts" });
+          const addr = accounts && accounts[0];
+          if (!addr) {
+            setStatus("لم يتم اختيار أي حساب من المحفظة.", "#ff6b6b");
+            return;
+          }
+          window.astActiveProvider = provider;
+
+          let chainHex = "0x1";
+          try { chainHex = await provider.request({ method: "eth_chainId" }); } catch (e) {}
+          const sym = nativeSymbol(chainHex);
+
+          let balDisplay = null;
+          try {
+            const balHex = await provider.request({ method: "eth_getBalance", params: [addr, "latest"] });
+            const wei = BigInt(balHex || "0x0");
+            const whole = Number(wei / 100000000000000n) / 10000;
+            balDisplay = whole.toFixed(4) + " " + sym;
+          } catch (e) {}
+
+          const short = shortAddr(addr);
+          const homeStatus = document.getElementById("home-wallet-status");
+          const homeBal = document.getElementById("home-balance");
+          const homeBtn = document.getElementById("home-connect-btn");
+          const assetsAddr = document.getElementById("assets-addr");
+          const assetsBal = document.getElementById("assets-balance");
+          const copyBtn = document.getElementById("copy-addr-btn");
+          const activeName = document.getElementById("active-wallet-name");
+          const activeShort = document.getElementById("active-wallet-short");
+          const copyActive = document.getElementById("v34-copy-active");
+          const allocStatus = document.getElementById("alloc-status");
+
+          if (homeStatus) homeStatus.textContent = label + " • " + short;
+          if (homeBal && balDisplay) homeBal.textContent = balDisplay;
+          if (homeBtn) homeBtn.textContent = short;
+          if (assetsAddr) assetsAddr.textContent = label + " • " + short;
+          if (assetsBal && balDisplay) assetsBal.textContent = balDisplay;
+          if (copyBtn) copyBtn.hidden = false;
+          if (activeName) activeName.textContent = label;
+          if (activeShort) activeShort.textContent = short;
+          if (copyActive) copyActive.hidden = false;
+          if (allocStatus) allocStatus.textContent = "متصل عبر " + label;
+
+          // Keep copy button aligned with real connected address
+          [copyBtn, copyActive].forEach(function (b) {
+            if (!b) return;
+            b.onclick = async function () {
+              try { await navigator.clipboard.writeText(addr); } catch (e) {}
+              b.textContent = "تم النسخ ✓";
+              setTimeout(function () { b.textContent = b === copyBtn ? "نسخ العنوان" : "نسخ"; }, 1400);
+            };
+          });
+
+          setStatus("تم الربط بنجاح عبر " + label + " (" + short + ")", "#16c784");
+          setTimeout(closeModal, 600);
+        } catch (err) {
+          const msg = err && err.message ? err.message : "تم إلغاء الطلب";
+          setStatus("تعذر الربط: " + msg, "#ff6b6b");
+        }
+      }
+
+      function renderWalletPicker() {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        const items = Array.from(discovered.values());
+
+        if (items.length > 0) {
+          items.forEach(function (entry) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "wp-item";
+
+            const left = document.createElement("span");
+            left.className = "wp-left";
+            if (entry.info.icon) {
+              const img = document.createElement("img");
+              img.src = entry.info.icon;
+              img.alt = entry.info.name || "Wallet";
+              img.className = "wp-icon";
+              left.appendChild(img);
+            }
+            const nm = document.createElement("span");
+            nm.textContent = entry.info.name || "محفظة EVM";
+            left.appendChild(nm);
+
+            const tag = document.createElement("span");
+            tag.className = "wp-tag";
+            tag.textContent = "EIP-6963";
+
+            btn.appendChild(left);
+            btn.appendChild(tag);
+            btn.addEventListener("click", function () {
+              connectWithProvider(entry.provider, entry.info.name || "EVM Wallet");
+            });
+            listEl.appendChild(btn);
+          });
+          if (mobileSec) mobileSec.classList.add("hidden");
+        } else if (window.ethereum) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wp-item";
+          const name = window.ethereum.isMetaMask ? "MetaMask / محفظة المتصفح" : "محفظة Web3 الحالية";
+          btn.innerHTML = '<span class="wp-left"><span>🦊</span><span>' + name + '</span></span><span class="wp-tag">متصلة</span>';
+          btn.addEventListener("click", function () {
+            connectWithProvider(window.ethereum, name);
+          });
+          listEl.appendChild(btn);
+          if (mobileSec) mobileSec.classList.add("hidden");
+        } else {
+          const empty = document.createElement("div");
+          empty.className = "wp-empty";
+          empty.textContent = "لم يتم اكتشاف محفظة مثبّتة في هذا المتصفح. اختر محفظة بالأسفل لفتح التطبيق داخلها مباشرةً، أو ثبّت إضافة محفظة مثل MetaMask أو Rabby.";
+          listEl.appendChild(empty);
+          buildMobileLinks();
+          if (mobileSec) mobileSec.classList.remove("hidden");
+        }
+      }
+
+      function openModal() {
+        if (!modal) return;
+        setStatus("", "#9aa4b2");
+        requestProviders();
+        renderWalletPicker();
+        // Hide login modal if open so modals don't stack
+        const loginModal = document.getElementById("login-modal");
+        if (loginModal) loginModal.classList.add("hidden");
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        if (modal) modal.classList.add("hidden");
+      }
+
+      window.openAstWalletPicker = openModal;
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      if (copyUrlBtn) {
+        copyUrlBtn.addEventListener("click", async function () {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            copyUrlBtn.textContent = "تم نسخ الرابط ✓";
+            setTimeout(function () { copyUrlBtn.textContent = "نسخ رابط التطبيق لفتحه داخل أي محفظة"; }, 1600);
+          } catch (e) {
+            prompt("انسخ رابط التطبيق:", window.location.href);
+          }
+        });
+      }
+
+      // Open EIP-6963 multi-wallet picker when clicking any Connect Wallet button
+      ["home-connect-btn", "assets-connect-btn", "modal-wallet-btn"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openModal();
+        }, true);
+      });
     })();
   </script>
 </body>
