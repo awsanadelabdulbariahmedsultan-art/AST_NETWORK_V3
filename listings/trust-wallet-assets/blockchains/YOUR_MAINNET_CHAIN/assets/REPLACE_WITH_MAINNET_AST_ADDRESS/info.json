@@ -1,0 +1,33 @@
+{
+  "name": "AST Network Token",
+  "type": "ERC20",
+  "symbol": "AST",
+  "decimals": 18,
+  "website": "https://app.astnetwork.online",
+  "description": "AST Network Token (AST) is the native ecosystem token for AST Network (Private QBFT Chain ID 9041993), with fixed 9,041,993,000 max supply and 0% transfer tax.",
+  "explorer": "https://explorer.astnetwork.online/token/REPLACE_WITH_MAINNET_AST_ADDRESS",
+  "status": "active",
+  "id": "REPLACE_WITH_MAINNET_AST_ADDRESS",
+  "tags": [
+    "governance",
+    "defi"
+  ],
+  "links": [
+    {
+      "name": "x",
+      "url": "https://x.com/ASTNETWORKss"
+    },
+    {
+      "name": "telegram",
+      "url": "https://t.me/ASTNetworkOfficial"
+    },
+    {
+      "name": "github",
+      "url": "https://github.com/awsanadelabdulbariahmedsultan-art/AST_NETWORK_V3"
+    },
+    {
+      "name": "whitepaper",
+      "url": "https://app.astnetwork.online"
+    }
+  ]
+}
