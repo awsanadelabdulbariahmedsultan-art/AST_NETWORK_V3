@@ -1,0 +1,31 @@
+{
+  "tokenName": "AST Network Token",
+  "tokenSymbol": "AST",
+  "decimals": 18,
+  "fixedMaxSupply": "9041993000",
+  "transferTaxPercent": 0,
+  "logo256Path": "logos/ast-logo-256x256.png",
+  "logo512Path": "logos/ast-logo-512x512.png",
+  "officialWebsite": "https://app.astnetwork.online",
+  "mainnetWebsitePlaceholder": "https://app.astnetwork.online",
+  "officialEmailPlaceholder": "contact@astnetwork.online",
+  "socialLinks": {
+    "x_twitter": "https://x.com/ASTNETWORKss",
+    "telegram": "https://t.me/ASTNetworkOfficial",
+    "github": "https://github.com/awsanadelabdulbariahmedsultan-art/AST_NETWORK_V3"
+  },
+  "supplyEndpoints": {
+    "totalSupply": "https://app.astnetwork.online/api/v1/supply/total",
+    "circulatingSupply": "https://app.astnetwork.online/api/v1/supply/circulating",
+    "metadata": "https://app.astnetwork.online/api/v1/metadata",
+    "marketSummary": "https://app.astnetwork.online/api/v1/market/summary"
+  },
+  "verifiedSepoliaContracts": {
+    "ASTToken": "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+    "ASTMultiSig": "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd",
+    "GoldPriceOracle": "0x8bDedD82A0c22436A7052244801d92dAf31d9412",
+    "ASTGoldTreasury": "0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4",
+    "ASTVaultsManager": "0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108",
+    "ASACollection": "0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3"
+  }
+}
