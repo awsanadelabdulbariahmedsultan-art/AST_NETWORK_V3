@@ -1,0 +1,101 @@
+﻿#,Platform,Category,Phase,Domain,Listing Requirement,Logo Spec,Status
+1,Chainlist (ethereum-lists/chains),Network Registry,Phase 1 - Core,chainlist.org,PR على GitHub (ملف eip155-9041993.json + RPC حي),PNG/SVG,Pending Mainnet/Domain
+2,Blockscout,Block Explorer,Phase 1 - Core,blockscout.com,ذاتي الاستضافة لشبكة 9041993 + تحديث شعار,PNG 256,Pending Mainnet/Domain
+3,Etherscan,Block Explorer,Phase 1 - Core,etherscan.io,توقيع ملكية العقد + نطاق رسمي,PNG/SVG 32-256,Pending Mainnet/Domain
+4,BscScan,Block Explorer,Phase 2 - Multichain,bscscan.com,بعد الجسر إلى BNB Chain وتوثيق العقد,PNG/SVG,Pending Mainnet/Domain
+5,Arbiscan,Block Explorer,Phase 2 - Multichain,arbiscan.io,بعد الجسر إلى Arbitrum وتوثيق العقد,PNG/SVG,Pending Mainnet/Domain
+6,BaseScan,Block Explorer,Phase 2 - Multichain,basescan.org,بعد الجسر إلى Base وتوثيق العقد,PNG/SVG,Pending Mainnet/Domain
+7,PolygonScan,Block Explorer,Phase 2 - Multichain,polygonscan.com,بعد الجسر إلى Polygon وتوثيق العقد,PNG/SVG,Pending Mainnet/Domain
+8,Routescan,Block Explorer,Phase 2 - Multichain,routescan.io,فهرسة متعددة الشبكات,PNG 256,Pending Mainnet/Domain
+9,Blockscan,Block Explorer,Phase 2 - Multichain,blockscan.com,يرتبط تلقائيًا مع عائلة Etherscan,PNG 256,Pending Mainnet/Domain
+10,Blockchair,Block Explorer,Phase 3 - Expansion,blockchair.com,طلب إدراج شبكة/أصل,PNG/SVG,Pending Mainnet/Domain
+11,Trust Wallet Assets,Wallet Registry,Phase 1 - Core,github.com/trustwallet/assets,PR رسمي بـ logo.png (256x256) و info.json (Mainnet + سيولة),PNG 256,Pending Mainnet/Domain
+12,MetaMask,Wallet,Phase 1 - Core,metamask.io,زر wallet_watchAsset + TokenList / CoinGecko / TrustWallet,PNG 256,Pending Mainnet/Domain
+13,TokenLists (Uniswap Standard),Wallet Registry,Phase 1 - Core,tokenlists.org,استضافة ast-tokenlist.json على نطاقك الرسمي,PNG 256,Pending Mainnet/Domain
+14,Rabby Wallet,Wallet,Phase 2 - Multichain,rabby.io,يقرأ من Debank و TokenLists و CoinGecko,PNG 256,Pending Mainnet/Domain
+15,Coinbase Wallet,Wallet,Phase 2 - Multichain,wallet.coinbase.com,يدعم الشبكات المخصّصة + شعار عبر CoinGecko/Base,PNG 256,Pending Mainnet/Domain
+16,OKX Web3 Wallet,Wallet,Phase 2 - Multichain,okx.com/web3,طلب إدراج توكن/شبكة في بوابة Web3,PNG 256,Pending Mainnet/Domain
+17,Binance Web3 Wallet,Wallet,Phase 2 - Multichain,binance.com/web3wallet,يرتبط تلقائيًا مع السيولة والتحقق على BSC/ETH,PNG 256,Pending Mainnet/Domain
+18,Bitget Wallet,Wallet,Phase 2 - Multichain,web3.bitget.com,نموذج إدراج رمز/شعار رسمي,PNG 256,Pending Mainnet/Domain
+19,SafePal Wallet,Wallet,Phase 2 - Multichain,safepal.com,طلب إدراج شعار وعملات,PNG 256,Pending Mainnet/Domain
+20,TokenPocket,Wallet,Phase 2 - Multichain,tokenpocket.pro,PR في TokenPocket Assets على GitHub,PNG 256,Pending Mainnet/Domain
+21,Ledger Live,Hardware Wallet,Phase 3 - Expansion,ledger.com,طلب إدراج ERC-20 بعد بلوغ حجم سوقي واضح,SVG/PNG,Pending Mainnet/Domain
+22,Trezor Suite,Hardware Wallet,Phase 3 - Expansion,trezor.io,تحديث قائمة الرموز المدعومة عبر GitHub,PNG 256,Pending Mainnet/Domain
+23,Exodus Wallet,Wallet,Phase 3 - Expansion,exodus.com,يتطلب سيولة وتداولًا مرتفعًا,PNG/SVG,Pending Mainnet/Domain
+24,Zerion,Wallet / Portfolio,Phase 2 - Multichain,zerion.io,يرتبط تلقائيًا مع CoinGecko و DefiLlama,PNG 256,Pending Mainnet/Domain
+25,Rainbow Wallet,Wallet,Phase 2 - Multichain,rainbow.me,يقرأ من TokenLists و CoinGecko,PNG 256,Pending Mainnet/Domain
+26,imToken,Wallet,Phase 3 - Expansion,token.im,تقديم عبر imToken token list,PNG 256,Pending Mainnet/Domain
+27,MathWallet,Wallet,Phase 3 - Expansion,mathwallet.org,طلب إضافة شبكة مخصّصة وعملة,PNG 256,Pending Mainnet/Domain
+28,1inch Wallet,Wallet,Phase 2 - Multichain,1inch.io,يدمج قوائم TokenLists والسيولة على DEX,PNG 256,Pending Mainnet/Domain
+29,CoinGecko,Aggregator,Phase 1 - Core,coingecko.com,Mainnet + سيولة DEX/CEX + روابط API للمعروض,PNG 256,Pending Mainnet/Domain
+30,CoinMarketCap,Aggregator,Phase 1 - Core,coinmarketcap.com,Mainnet + سيولة DEX/CEX + حسابات رسمية + API,PNG 256,Pending Mainnet/Domain
+31,GeckoTerminal,DEX Tracker,Phase 1 - Core,geckoterminal.com,تلقائي فور إنشاء مجمع سيولة DEX + تحديث شعار,PNG 256,Pending Mainnet/Domain
+32,DEX Screener,DEX Tracker,Phase 1 - Core,dexscreener.com,تلقائي فور السيولة + Token Info لتحديث الشعار,PNG 512,Pending Mainnet/Domain
+33,DEXTools,DEX Tracker,Phase 1 - Core,dextools.io,تلقائي فور السيولة + توثيق الشعار والروابط,PNG 256,Pending Mainnet/Domain
+34,DefiLlama,TVL Analytics,Phase 2 - Multichain,defillama.com,PR في DefiLlama Adapters على GitHub,PNG 256,Pending Mainnet/Domain
+35,CoinPaprika,Aggregator,Phase 2 - Multichain,coinpaprika.com,نموذج إدراج عملة + API المعروض,PNG 256,Pending Mainnet/Domain
+36,CoinCodex,Aggregator,Phase 2 - Multichain,coincodex.com,طلب إدراج عملة وشعار,PNG 256,Pending Mainnet/Domain
+37,LiveCoinWatch,Aggregator,Phase 2 - Multichain,livecoinwatch.com,نموذج إدراج مع سوق نشط,PNG 256,Pending Mainnet/Domain
+38,CryptoRank,Analytics,Phase 2 - Multichain,cryptorank.io,نموذج إضافة مشروع وتفاصيل التوزيع,PNG 256,Pending Mainnet/Domain
+39,Dropstab,Portfolio Tracker,Phase 2 - Multichain,dropstab.com,طلب إدراج عملة,PNG 256,Pending Mainnet/Domain
+40,Token Terminal,Analytics,Phase 4 - Institutional,tokenterminal.com,بعد نمو الاستخدام الفعلي والعوائد على السلسلة,PNG/SVG,Pending Mainnet/Domain
+41,Dune Analytics,Analytics,Phase 2 - Multichain,dune.com,لوحات بيانات عامة للعقود,PNG 256,Pending Mainnet/Domain
+42,DeBank,Portfolio Tracker,Phase 2 - Multichain,debank.com,طلب إدراج بروتوكول/عملة عبر GitHub,PNG 256,Pending Mainnet/Domain
+43,Zapper,Portfolio Tracker,Phase 3 - Expansion,zapper.xyz,يرتبط تلقائيًا مع CoinGecko والشبكات المدعومة,PNG 256,Pending Mainnet/Domain
+44,CoinLore,Aggregator,Phase 3 - Expansion,coinlore.com,طلب إدراج مع سوق نشط,PNG 256,Pending Mainnet/Domain
+45,Uniswap (V3/V4),DEX,Phase 1 - Core,app.uniswap.org,مفتوح: إنشاء Pool على ETH / Base / Arbitrum,PNG 256,Pending Mainnet/Domain
+46,PancakeSwap,DEX,Phase 1 - Core,pancakeswap.finance,مفتوح: إنشاء Pool على BNB Chain / Base,PNG 256,Pending Mainnet/Domain
+47,Aerodrome Finance,DEX,Phase 2 - Multichain,aerodrome.finance,مجمع سيولة رئيسي على شبكة Base,PNG 256,Pending Mainnet/Domain
+48,SushiSwap,DEX,Phase 2 - Multichain,sushi.com,مفتوح على عدة شبكات EVM,PNG 256,Pending Mainnet/Domain
+49,QuickSwap,DEX,Phase 2 - Multichain,quickswap.exchange,مجمع سيولة رئيسي على Polygon,PNG 256,Pending Mainnet/Domain
+50,Camelot DEX,DEX,Phase 2 - Multichain,camelot.exchange,مجمع سيولة على Arbitrum,PNG 256,Pending Mainnet/Domain
+51,Curve Finance,DEX,Phase 3 - Expansion,curve.fi,مناسب لمجمّعات الأصول المستقرة/الذهب (PAXG),PNG 256,Pending Mainnet/Domain
+52,Balancer,DEX,Phase 3 - Expansion,balancer.fi,مجمّعات متعددة الأوزان,PNG 256,Pending Mainnet/Domain
+53,Trader Joe (LFJ),DEX,Phase 3 - Expansion,lfj.gg,Arbitrum / Avalanche / BNB,PNG 256,Pending Mainnet/Domain
+54,KyberSwap,DEX Aggregator,Phase 2 - Multichain,kyberswap.com,يظهر تلقائيًا مع سيولة DEX,PNG 256,Pending Mainnet/Domain
+55,1inch Aggregation,DEX Aggregator,Phase 2 - Multichain,1inch.io,تلقائي عند وجود سيولة كافية,PNG 256,Pending Mainnet/Domain
+56,ParaSwap (Velora),DEX Aggregator,Phase 2 - Multichain,paraswap.io,تلقائي عند وجود سيولة DEX,PNG 256,Pending Mainnet/Domain
+57,CoW Swap,DEX Aggregator,Phase 3 - Expansion,swap.cow.fi,يتوافق مع TokenLists و ETH/ARB/Base,PNG 256,Pending Mainnet/Domain
+58,Matcha (0x),DEX Aggregator,Phase 2 - Multichain,matcha.xyz,يظهر مع سيولة EVM و TokenLists,PNG 256,Pending Mainnet/Domain
+59,Odos,DEX Aggregator,Phase 3 - Expansion,odos.xyz,يدعم Base / ARB / Polygon / ETH,PNG 256,Pending Mainnet/Domain
+60,OpenOcean,DEX Aggregator,Phase 3 - Expansion,openocean.finance,مجمّع متعدد الشبكات,PNG 256,Pending Mainnet/Domain
+61,Hyperlane,Bridge,Phase 1 - Core,hyperlane.xyz,مفتوح المصدر — الجسر الأساسي لشبكة 9041993,PNG 256,Pending Mainnet/Domain
+62,LayerZero,Bridge,Phase 3 - Expansion,layerzero.network,معيار OFT للربط الموسّع بعد نمو السيولة,PNG 256,Pending Mainnet/Domain
+63,Wormhole,Bridge,Phase 3 - Expansion,wormhole.com,ربط مؤسسي متعدد الشبكات,PNG 256,Pending Mainnet/Domain
+64,Chainlink CCIP,Bridge / Oracle,Phase 4 - Institutional,chain.link/ccip,مناسب لربط أصول RWA/الذهب المؤسسية,PNG 256,Pending Mainnet/Domain
+65,Axelar,Bridge,Phase 3 - Expansion,axelar.network,ربط رسائل وأصول بين الشبكات,PNG 256,Pending Mainnet/Domain
+66,LI.FI (Jumper),Bridge Aggregator,Phase 3 - Expansion,jumper.exchange,مجمّع جسور بعد دعم جسر رسمي,PNG 256,Pending Mainnet/Domain
+67,Socket (Bungee),Bridge Aggregator,Phase 3 - Expansion,bungee.exchange,مجمّع جسور,PNG 256,Pending Mainnet/Domain
+68,Stargate Finance,Bridge,Phase 4 - Institutional,stargate.finance,معتمد على LayerZero,PNG 256,Pending Mainnet/Domain
+69,Synapse Protocol,Bridge,Phase 4 - Institutional,synapseprotocol.com,جسور وسيولة,PNG 256,Pending Mainnet/Domain
+70,deBridge,Bridge,Phase 3 - Expansion,debridge.finance,ربط سيولة عبر الشبكات,PNG 256,Pending Mainnet/Domain
+71,CertiK,Security / Audit,Phase 3 - Expansion,certik.com,تدقيق أمني مدفوع + صفحة Skynet,PNG 256,Pending Mainnet/Domain
+72,Hacken,Security / Audit,Phase 3 - Expansion,hacken.io,تدقيق عقود ذكية + Trust Score,PNG 256,Pending Mainnet/Domain
+73,SlowMist,Security / Audit,Phase 3 - Expansion,slowmist.com,تدقيق عقود ذكية,PNG 256,Pending Mainnet/Domain
+74,OpenZeppelin Audits,Security / Audit,Phase 4 - Institutional,openzeppelin.com,تدقيق مؤسسي رفيع المستوى,PNG 256,Pending Mainnet/Domain
+75,Trail of Bits,Security / Audit,Phase 4 - Institutional,trailofbits.com,تدقيق مؤسسي,PNG 256,Pending Mainnet/Domain
+76,Cyfrin,Security / Audit,Phase 3 - Expansion,cyfrin.io,تدقيق Solidity,PNG 256,Pending Mainnet/Domain
+77,Sherlock,Security / Audit,Phase 3 - Expansion,sherlock.xyz,مسابقات تدقيق وتأمين,PNG 256,Pending Mainnet/Domain
+78,GoPlus Security,Token Scanner,Phase 2 - Multichain,gopluslabs.io,فحص أمان ERC-20 (ضريبة 0% ممتازة هنا),PNG 256,Pending Mainnet/Domain
+79,TokenSniffer,Token Scanner,Phase 2 - Multichain,tokensniffer.com,تلقائي بعد النشر على شبكات رئيسية,PNG 256,Pending Mainnet/Domain
+80,Honeypot.is,Token Scanner,Phase 2 - Multichain,honeypot.is,يتحقق تلقائيًا من عدم وجود حظر بيع,PNG 256,Pending Mainnet/Domain
+81,MEXC,CEX,Phase 3 - Expansion,mexc.com,تقديم رسمي + سيولة + تدقيق + حجم تداول,PNG 256,Pending Mainnet/Domain
+82,Gate.io,CEX,Phase 3 - Expansion,gate.io,تقديم رسمي + مراجعة امتثال + سيولة,PNG 256,Pending Mainnet/Domain
+83,LBank,CEX,Phase 3 - Expansion,lbank.com,تقديم رسمي + تدقيق أمني,PNG 256,Pending Mainnet/Domain
+84,BitMart,CEX,Phase 3 - Expansion,bitmart.com,تقديم رسمي + سيولة,PNG 256,Pending Mainnet/Domain
+85,XT.com,CEX,Phase 3 - Expansion,xt.com,تقديم رسمي + سيولة,PNG 256,Pending Mainnet/Domain
+86,CoinEx,CEX,Phase 3 - Expansion,coinex.com,تقديم رسمي + مراجعة مشروع,PNG 256,Pending Mainnet/Domain
+87,Bitget,CEX,Phase 3 - Expansion,bitget.com,تقديم رسمي + حجم تداول ومجتمع نشط,PNG 256,Pending Mainnet/Domain
+88,BingX,CEX,Phase 3 - Expansion,bingx.com,تقديم رسمي + سيولة,PNG 256,Pending Mainnet/Domain
+89,KuCoin,CEX,Phase 4 - Institutional,kucoin.com,مراجعة صارمة + تدقيق + حجم تداول كبير,PNG 256,Pending Mainnet/Domain
+90,HTX (Huobi),CEX,Phase 4 - Institutional,htx.com,تقديم رسمي + حجم تداول ومجتمع,PNG 256,Pending Mainnet/Domain
+91,Bybit,CEX,Phase 4 - Institutional,bybit.com,متطلبات امتثال وسيولة عالية,PNG 256,Pending Mainnet/Domain
+92,OKX,CEX,Phase 4 - Institutional,okx.com,متطلبات امتثال وتدقيق وسيولة عالية,PNG 256,Pending Mainnet/Domain
+93,Kraken,CEX,Phase 4 - Institutional,kraken.com,مراجعة قانونية وتقنية صارمة,PNG 256,Pending Mainnet/Domain
+94,Binance,CEX,Phase 4 - Institutional,binance.com,مراجعة صارمة جدًا + انتشار وحجم سوقي ضخم,PNG 256,Pending Mainnet/Domain
+95,Coinbase,CEX,Phase 4 - Institutional,coinbase.com,مراجعة قانونية/تنظيمية مشددة,PNG 256,Pending Mainnet/Domain
+96,Crypto.com,CEX,Phase 4 - Institutional,crypto.com,تقديم رسمي + امتثال وسيولة,PNG 256,Pending Mainnet/Domain
+97,Upbit,CEX,Phase 4 - Institutional,upbit.com,مراجعة تنظيمية عالية,PNG 256,Pending Mainnet/Domain
+98,Bithumb,CEX,Phase 4 - Institutional,bithumb.com,مراجعة رسمية + حجم سوقي,PNG 256,Pending Mainnet/Domain
+99,Phemex,CEX,Phase 3 - Expansion,phemex.com,تقديم رسمي + سيولة,PNG 256,Pending Mainnet/Domain
+100,Bitstamp,CEX,Phase 4 - Institutional,bitstamp.net,مراجعة تنظيمية ومؤسسية صارمة,PNG 256,Pending Mainnet/Domain

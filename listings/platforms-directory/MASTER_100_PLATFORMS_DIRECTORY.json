@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 1,
+    "name": "Chainlist (ethereum-lists/chains)",
+    "category": "Network Registry",
+    "phase": "Phase 1 - Core",
+    "domain": "chainlist.org",
+    "requirement": "PR على GitHub (ملف eip155-9041993.json + RPC حي)",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 2,
+    "name": "Blockscout",
+    "category": "Block Explorer",
+    "phase": "Phase 1 - Core",
+    "domain": "blockscout.com",
+    "requirement": "ذاتي الاستضافة لشبكة 9041993 + تحديث شعار",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 3,
+    "name": "Etherscan",
+    "category": "Block Explorer",
+    "phase": "Phase 1 - Core",
+    "domain": "etherscan.io",
+    "requirement": "توقيع ملكية العقد + نطاق رسمي",
+    "logoSpec": "PNG/SVG 32-256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 4,
+    "name": "BscScan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "bscscan.com",
+    "requirement": "بعد الجسر إلى BNB Chain وتوثيق العقد",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 5,
+    "name": "Arbiscan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "arbiscan.io",
+    "requirement": "بعد الجسر إلى Arbitrum وتوثيق العقد",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 6,
+    "name": "BaseScan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "basescan.org",
+    "requirement": "بعد الجسر إلى Base وتوثيق العقد",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 7,
+    "name": "PolygonScan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "polygonscan.com",
+    "requirement": "بعد الجسر إلى Polygon وتوثيق العقد",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 8,
+    "name": "Routescan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "routescan.io",
+    "requirement": "فهرسة متعددة الشبكات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 9,
+    "name": "Blockscan",
+    "category": "Block Explorer",
+    "phase": "Phase 2 - Multichain",
+    "domain": "blockscan.com",
+    "requirement": "يرتبط تلقائيًا مع عائلة Etherscan",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 10,
+    "name": "Blockchair",
+    "category": "Block Explorer",
+    "phase": "Phase 3 - Expansion",
+    "domain": "blockchair.com",
+    "requirement": "طلب إدراج شبكة/أصل",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 11,
+    "name": "Trust Wallet Assets",
+    "category": "Wallet Registry",
+    "phase": "Phase 1 - Core",
+    "domain": "github.com/trustwallet/assets",
+    "requirement": "PR رسمي بـ logo.png (256x256) و info.json (Mainnet + سيولة)",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 12,
+    "name": "MetaMask",
+    "category": "Wallet",
+    "phase": "Phase 1 - Core",
+    "domain": "metamask.io",
+    "requirement": "زر wallet_watchAsset + TokenList / CoinGecko / TrustWallet",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 13,
+    "name": "TokenLists (Uniswap Standard)",
+    "category": "Wallet Registry",
+    "phase": "Phase 1 - Core",
+    "domain": "tokenlists.org",
+    "requirement": "استضافة ast-tokenlist.json على نطاقك الرسمي",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 14,
+    "name": "Rabby Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "rabby.io",
+    "requirement": "يقرأ من Debank و TokenLists و CoinGecko",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 15,
+    "name": "Coinbase Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "wallet.coinbase.com",
+    "requirement": "يدعم الشبكات المخصّصة + شعار عبر CoinGecko/Base",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 16,
+    "name": "OKX Web3 Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "okx.com/web3",
+    "requirement": "طلب إدراج توكن/شبكة في بوابة Web3",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 17,
+    "name": "Binance Web3 Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "binance.com/web3wallet",
+    "requirement": "يرتبط تلقائيًا مع السيولة والتحقق على BSC/ETH",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 18,
+    "name": "Bitget Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "web3.bitget.com",
+    "requirement": "نموذج إدراج رمز/شعار رسمي",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 19,
+    "name": "SafePal Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "safepal.com",
+    "requirement": "طلب إدراج شعار وعملات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 20,
+    "name": "TokenPocket",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "tokenpocket.pro",
+    "requirement": "PR في TokenPocket Assets على GitHub",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 21,
+    "name": "Ledger Live",
+    "category": "Hardware Wallet",
+    "phase": "Phase 3 - Expansion",
+    "domain": "ledger.com",
+    "requirement": "طلب إدراج ERC-20 بعد بلوغ حجم سوقي واضح",
+    "logoSpec": "SVG/PNG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 22,
+    "name": "Trezor Suite",
+    "category": "Hardware Wallet",
+    "phase": "Phase 3 - Expansion",
+    "domain": "trezor.io",
+    "requirement": "تحديث قائمة الرموز المدعومة عبر GitHub",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 23,
+    "name": "Exodus Wallet",
+    "category": "Wallet",
+    "phase": "Phase 3 - Expansion",
+    "domain": "exodus.com",
+    "requirement": "يتطلب سيولة وتداولًا مرتفعًا",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 24,
+    "name": "Zerion",
+    "category": "Wallet / Portfolio",
+    "phase": "Phase 2 - Multichain",
+    "domain": "zerion.io",
+    "requirement": "يرتبط تلقائيًا مع CoinGecko و DefiLlama",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 25,
+    "name": "Rainbow Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "rainbow.me",
+    "requirement": "يقرأ من TokenLists و CoinGecko",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 26,
+    "name": "imToken",
+    "category": "Wallet",
+    "phase": "Phase 3 - Expansion",
+    "domain": "token.im",
+    "requirement": "تقديم عبر imToken token list",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 27,
+    "name": "MathWallet",
+    "category": "Wallet",
+    "phase": "Phase 3 - Expansion",
+    "domain": "mathwallet.org",
+    "requirement": "طلب إضافة شبكة مخصّصة وعملة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 28,
+    "name": "1inch Wallet",
+    "category": "Wallet",
+    "phase": "Phase 2 - Multichain",
+    "domain": "1inch.io",
+    "requirement": "يدمج قوائم TokenLists والسيولة على DEX",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 29,
+    "name": "CoinGecko",
+    "category": "Aggregator",
+    "phase": "Phase 1 - Core",
+    "domain": "coingecko.com",
+    "requirement": "Mainnet + سيولة DEX/CEX + روابط API للمعروض",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 30,
+    "name": "CoinMarketCap",
+    "category": "Aggregator",
+    "phase": "Phase 1 - Core",
+    "domain": "coinmarketcap.com",
+    "requirement": "Mainnet + سيولة DEX/CEX + حسابات رسمية + API",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 31,
+    "name": "GeckoTerminal",
+    "category": "DEX Tracker",
+    "phase": "Phase 1 - Core",
+    "domain": "geckoterminal.com",
+    "requirement": "تلقائي فور إنشاء مجمع سيولة DEX + تحديث شعار",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 32,
+    "name": "DEX Screener",
+    "category": "DEX Tracker",
+    "phase": "Phase 1 - Core",
+    "domain": "dexscreener.com",
+    "requirement": "تلقائي فور السيولة + Token Info لتحديث الشعار",
+    "logoSpec": "PNG 512",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 33,
+    "name": "DEXTools",
+    "category": "DEX Tracker",
+    "phase": "Phase 1 - Core",
+    "domain": "dextools.io",
+    "requirement": "تلقائي فور السيولة + توثيق الشعار والروابط",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 34,
+    "name": "DefiLlama",
+    "category": "TVL Analytics",
+    "phase": "Phase 2 - Multichain",
+    "domain": "defillama.com",
+    "requirement": "PR في DefiLlama Adapters على GitHub",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 35,
+    "name": "CoinPaprika",
+    "category": "Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "coinpaprika.com",
+    "requirement": "نموذج إدراج عملة + API المعروض",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 36,
+    "name": "CoinCodex",
+    "category": "Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "coincodex.com",
+    "requirement": "طلب إدراج عملة وشعار",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 37,
+    "name": "LiveCoinWatch",
+    "category": "Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "livecoinwatch.com",
+    "requirement": "نموذج إدراج مع سوق نشط",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 38,
+    "name": "CryptoRank",
+    "category": "Analytics",
+    "phase": "Phase 2 - Multichain",
+    "domain": "cryptorank.io",
+    "requirement": "نموذج إضافة مشروع وتفاصيل التوزيع",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 39,
+    "name": "Dropstab",
+    "category": "Portfolio Tracker",
+    "phase": "Phase 2 - Multichain",
+    "domain": "dropstab.com",
+    "requirement": "طلب إدراج عملة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 40,
+    "name": "Token Terminal",
+    "category": "Analytics",
+    "phase": "Phase 4 - Institutional",
+    "domain": "tokenterminal.com",
+    "requirement": "بعد نمو الاستخدام الفعلي والعوائد على السلسلة",
+    "logoSpec": "PNG/SVG",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 41,
+    "name": "Dune Analytics",
+    "category": "Analytics",
+    "phase": "Phase 2 - Multichain",
+    "domain": "dune.com",
+    "requirement": "لوحات بيانات عامة للعقود",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 42,
+    "name": "DeBank",
+    "category": "Portfolio Tracker",
+    "phase": "Phase 2 - Multichain",
+    "domain": "debank.com",
+    "requirement": "طلب إدراج بروتوكول/عملة عبر GitHub",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 43,
+    "name": "Zapper",
+    "category": "Portfolio Tracker",
+    "phase": "Phase 3 - Expansion",
+    "domain": "zapper.xyz",
+    "requirement": "يرتبط تلقائيًا مع CoinGecko والشبكات المدعومة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 44,
+    "name": "CoinLore",
+    "category": "Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "coinlore.com",
+    "requirement": "طلب إدراج مع سوق نشط",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 45,
+    "name": "Uniswap (V3/V4)",
+    "category": "DEX",
+    "phase": "Phase 1 - Core",
+    "domain": "app.uniswap.org",
+    "requirement": "مفتوح: إنشاء Pool على ETH / Base / Arbitrum",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 46,
+    "name": "PancakeSwap",
+    "category": "DEX",
+    "phase": "Phase 1 - Core",
+    "domain": "pancakeswap.finance",
+    "requirement": "مفتوح: إنشاء Pool على BNB Chain / Base",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 47,
+    "name": "Aerodrome Finance",
+    "category": "DEX",
+    "phase": "Phase 2 - Multichain",
+    "domain": "aerodrome.finance",
+    "requirement": "مجمع سيولة رئيسي على شبكة Base",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 48,
+    "name": "SushiSwap",
+    "category": "DEX",
+    "phase": "Phase 2 - Multichain",
+    "domain": "sushi.com",
+    "requirement": "مفتوح على عدة شبكات EVM",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 49,
+    "name": "QuickSwap",
+    "category": "DEX",
+    "phase": "Phase 2 - Multichain",
+    "domain": "quickswap.exchange",
+    "requirement": "مجمع سيولة رئيسي على Polygon",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 50,
+    "name": "Camelot DEX",
+    "category": "DEX",
+    "phase": "Phase 2 - Multichain",
+    "domain": "camelot.exchange",
+    "requirement": "مجمع سيولة على Arbitrum",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 51,
+    "name": "Curve Finance",
+    "category": "DEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "curve.fi",
+    "requirement": "مناسب لمجمّعات الأصول المستقرة/الذهب (PAXG)",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 52,
+    "name": "Balancer",
+    "category": "DEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "balancer.fi",
+    "requirement": "مجمّعات متعددة الأوزان",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 53,
+    "name": "Trader Joe (LFJ)",
+    "category": "DEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "lfj.gg",
+    "requirement": "Arbitrum / Avalanche / BNB",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 54,
+    "name": "KyberSwap",
+    "category": "DEX Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "kyberswap.com",
+    "requirement": "يظهر تلقائيًا مع سيولة DEX",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 55,
+    "name": "1inch Aggregation",
+    "category": "DEX Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "1inch.io",
+    "requirement": "تلقائي عند وجود سيولة كافية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 56,
+    "name": "ParaSwap (Velora)",
+    "category": "DEX Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "paraswap.io",
+    "requirement": "تلقائي عند وجود سيولة DEX",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 57,
+    "name": "CoW Swap",
+    "category": "DEX Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "swap.cow.fi",
+    "requirement": "يتوافق مع TokenLists و ETH/ARB/Base",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 58,
+    "name": "Matcha (0x)",
+    "category": "DEX Aggregator",
+    "phase": "Phase 2 - Multichain",
+    "domain": "matcha.xyz",
+    "requirement": "يظهر مع سيولة EVM و TokenLists",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 59,
+    "name": "Odos",
+    "category": "DEX Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "odos.xyz",
+    "requirement": "يدعم Base / ARB / Polygon / ETH",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 60,
+    "name": "OpenOcean",
+    "category": "DEX Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "openocean.finance",
+    "requirement": "مجمّع متعدد الشبكات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 61,
+    "name": "Hyperlane",
+    "category": "Bridge",
+    "phase": "Phase 1 - Core",
+    "domain": "hyperlane.xyz",
+    "requirement": "مفتوح المصدر — الجسر الأساسي لشبكة 9041993",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 62,
+    "name": "LayerZero",
+    "category": "Bridge",
+    "phase": "Phase 3 - Expansion",
+    "domain": "layerzero.network",
+    "requirement": "معيار OFT للربط الموسّع بعد نمو السيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 63,
+    "name": "Wormhole",
+    "category": "Bridge",
+    "phase": "Phase 3 - Expansion",
+    "domain": "wormhole.com",
+    "requirement": "ربط مؤسسي متعدد الشبكات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 64,
+    "name": "Chainlink CCIP",
+    "category": "Bridge / Oracle",
+    "phase": "Phase 4 - Institutional",
+    "domain": "chain.link/ccip",
+    "requirement": "مناسب لربط أصول RWA/الذهب المؤسسية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 65,
+    "name": "Axelar",
+    "category": "Bridge",
+    "phase": "Phase 3 - Expansion",
+    "domain": "axelar.network",
+    "requirement": "ربط رسائل وأصول بين الشبكات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 66,
+    "name": "LI.FI (Jumper)",
+    "category": "Bridge Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "jumper.exchange",
+    "requirement": "مجمّع جسور بعد دعم جسر رسمي",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 67,
+    "name": "Socket (Bungee)",
+    "category": "Bridge Aggregator",
+    "phase": "Phase 3 - Expansion",
+    "domain": "bungee.exchange",
+    "requirement": "مجمّع جسور",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 68,
+    "name": "Stargate Finance",
+    "category": "Bridge",
+    "phase": "Phase 4 - Institutional",
+    "domain": "stargate.finance",
+    "requirement": "معتمد على LayerZero",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 69,
+    "name": "Synapse Protocol",
+    "category": "Bridge",
+    "phase": "Phase 4 - Institutional",
+    "domain": "synapseprotocol.com",
+    "requirement": "جسور وسيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 70,
+    "name": "deBridge",
+    "category": "Bridge",
+    "phase": "Phase 3 - Expansion",
+    "domain": "debridge.finance",
+    "requirement": "ربط سيولة عبر الشبكات",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 71,
+    "name": "CertiK",
+    "category": "Security / Audit",
+    "phase": "Phase 3 - Expansion",
+    "domain": "certik.com",
+    "requirement": "تدقيق أمني مدفوع + صفحة Skynet",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 72,
+    "name": "Hacken",
+    "category": "Security / Audit",
+    "phase": "Phase 3 - Expansion",
+    "domain": "hacken.io",
+    "requirement": "تدقيق عقود ذكية + Trust Score",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 73,
+    "name": "SlowMist",
+    "category": "Security / Audit",
+    "phase": "Phase 3 - Expansion",
+    "domain": "slowmist.com",
+    "requirement": "تدقيق عقود ذكية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 74,
+    "name": "OpenZeppelin Audits",
+    "category": "Security / Audit",
+    "phase": "Phase 4 - Institutional",
+    "domain": "openzeppelin.com",
+    "requirement": "تدقيق مؤسسي رفيع المستوى",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 75,
+    "name": "Trail of Bits",
+    "category": "Security / Audit",
+    "phase": "Phase 4 - Institutional",
+    "domain": "trailofbits.com",
+    "requirement": "تدقيق مؤسسي",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 76,
+    "name": "Cyfrin",
+    "category": "Security / Audit",
+    "phase": "Phase 3 - Expansion",
+    "domain": "cyfrin.io",
+    "requirement": "تدقيق Solidity",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 77,
+    "name": "Sherlock",
+    "category": "Security / Audit",
+    "phase": "Phase 3 - Expansion",
+    "domain": "sherlock.xyz",
+    "requirement": "مسابقات تدقيق وتأمين",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 78,
+    "name": "GoPlus Security",
+    "category": "Token Scanner",
+    "phase": "Phase 2 - Multichain",
+    "domain": "gopluslabs.io",
+    "requirement": "فحص أمان ERC-20 (ضريبة 0% ممتازة هنا)",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 79,
+    "name": "TokenSniffer",
+    "category": "Token Scanner",
+    "phase": "Phase 2 - Multichain",
+    "domain": "tokensniffer.com",
+    "requirement": "تلقائي بعد النشر على شبكات رئيسية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 80,
+    "name": "Honeypot.is",
+    "category": "Token Scanner",
+    "phase": "Phase 2 - Multichain",
+    "domain": "honeypot.is",
+    "requirement": "يتحقق تلقائيًا من عدم وجود حظر بيع",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 81,
+    "name": "MEXC",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "mexc.com",
+    "requirement": "تقديم رسمي + سيولة + تدقيق + حجم تداول",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 82,
+    "name": "Gate.io",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "gate.io",
+    "requirement": "تقديم رسمي + مراجعة امتثال + سيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 83,
+    "name": "LBank",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "lbank.com",
+    "requirement": "تقديم رسمي + تدقيق أمني",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 84,
+    "name": "BitMart",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "bitmart.com",
+    "requirement": "تقديم رسمي + سيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 85,
+    "name": "XT.com",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "xt.com",
+    "requirement": "تقديم رسمي + سيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 86,
+    "name": "CoinEx",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "coinex.com",
+    "requirement": "تقديم رسمي + مراجعة مشروع",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 87,
+    "name": "Bitget",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "bitget.com",
+    "requirement": "تقديم رسمي + حجم تداول ومجتمع نشط",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 88,
+    "name": "BingX",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "bingx.com",
+    "requirement": "تقديم رسمي + سيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 89,
+    "name": "KuCoin",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "kucoin.com",
+    "requirement": "مراجعة صارمة + تدقيق + حجم تداول كبير",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 90,
+    "name": "HTX (Huobi)",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "htx.com",
+    "requirement": "تقديم رسمي + حجم تداول ومجتمع",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 91,
+    "name": "Bybit",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "bybit.com",
+    "requirement": "متطلبات امتثال وسيولة عالية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 92,
+    "name": "OKX",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "okx.com",
+    "requirement": "متطلبات امتثال وتدقيق وسيولة عالية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 93,
+    "name": "Kraken",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "kraken.com",
+    "requirement": "مراجعة قانونية وتقنية صارمة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 94,
+    "name": "Binance",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "binance.com",
+    "requirement": "مراجعة صارمة جدًا + انتشار وحجم سوقي ضخم",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 95,
+    "name": "Coinbase",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "coinbase.com",
+    "requirement": "مراجعة قانونية/تنظيمية مشددة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 96,
+    "name": "Crypto.com",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "crypto.com",
+    "requirement": "تقديم رسمي + امتثال وسيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 97,
+    "name": "Upbit",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "upbit.com",
+    "requirement": "مراجعة تنظيمية عالية",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 98,
+    "name": "Bithumb",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "bithumb.com",
+    "requirement": "مراجعة رسمية + حجم سوقي",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 99,
+    "name": "Phemex",
+    "category": "CEX",
+    "phase": "Phase 3 - Expansion",
+    "domain": "phemex.com",
+    "requirement": "تقديم رسمي + سيولة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  },
+  {
+    "id": 100,
+    "name": "Bitstamp",
+    "category": "CEX",
+    "phase": "Phase 4 - Institutional",
+    "domain": "bitstamp.net",
+    "requirement": "مراجعة تنظيمية ومؤسسية صارمة",
+    "logoSpec": "PNG 256",
+    "status": "Pending Mainnet/Domain"
+  }
+]
