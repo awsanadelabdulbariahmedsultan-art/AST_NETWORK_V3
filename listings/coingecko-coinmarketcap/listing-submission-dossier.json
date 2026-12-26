@@ -1,0 +1,34 @@
+{
+  "projectName": "AST Network",
+  "tokenName": "AST Network Token",
+  "symbol": "AST",
+  "chainId": 9041993,
+  "chainIdHex": "0x89f849",
+  "maxSupply": 9041993000,
+  "transferTax": "0%",
+  "governance": "ASTMultiSig",
+  "socialLinks": {
+    "x_twitter": "https://x.com/ASTNETWORKss",
+    "telegram": "https://t.me/ASTNetworkOfficial",
+    "github": "https://github.com/awsanadelabdulbariahmedsultan-art/AST_NETWORK_V3"
+  },
+  "links": {
+    "website": "https://app.astnetwork.online",
+    "explorer": "https://explorer.astnetwork.online",
+    "rpc": "https://rpc.astnetwork.online",
+    "livePreviewApp": "https://app.astnetwork.online",
+    "totalSupplyApi": "https://app.astnetwork.online/api/v1/supply/total",
+    "circulatingSupplyApi": "https://app.astnetwork.online/api/v1/supply/circulating",
+    "metadataApi": "https://app.astnetwork.online/api/v1/metadata"
+  },
+  "verifiedSepoliaContracts": {
+    "ASTToken": "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+    "ASTMultiSig": "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd",
+    "GoldPriceOracle": "0x8bDedD82A0c22436A7052244801d92dAf31d9412",
+    "ASTGoldTreasury": "0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4",
+    "ASTVaultsManager": "0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108",
+    "ASACollection": "0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3"
+  },
+  "mainnetAddressPlaceholder": "REPLACE_WITH_MAINNET_AST_ADDRESS",
+  "domainPlaceholder": "astnetwork.online"
+}
