@@ -1,0 +1,47 @@
+{
+  "name": "AST Network Official Token List",
+  "timestamp": "2026-12-25T14:42:00Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "tags": {
+    "ast-ecosystem": {
+      "name": "AST Ecosystem",
+      "description": "Official AST Network tokens."
+    }
+  },
+  "logoURI": "https://app.astnetwork.online/assets/icon-256.png",
+  "keywords": [
+    "ast",
+    "ast network",
+    "qbft",
+    "erc20",
+    "gold"
+  ],
+  "tokens": [
+    {
+      "chainId": 11155111,
+      "address": "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+      "name": "AST Network Token",
+      "symbol": "AST",
+      "decimals": 18,
+      "logoURI": "https://app.astnetwork.online/assets/icon-256.png",
+      "tags": [
+        "ast-ecosystem"
+      ]
+    },
+    {
+      "chainId": 9041993,
+      "address": "REPLACE_WITH_MAINNET_AST_ADDRESS",
+      "name": "AST Network Token",
+      "symbol": "AST",
+      "decimals": 18,
+      "logoURI": "https://app.astnetwork.online/assets/icon-256.png",
+      "tags": [
+        "ast-ecosystem"
+      ]
+    }
+  ]
+}
