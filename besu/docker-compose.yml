@@ -1,0 +1,86 @@
+x-besu-common: &besu-common
+  image: ${BESU_IMAGE:-hyperledger/besu:26.8.1}
+  restart: unless-stopped
+  networks:
+    - ast-besu-net
+  stop_grace_period: 30s
+
+services:
+  validator-1:
+    <<: *besu-common
+    container_name: ast-validator-1
+    volumes:
+      - ./config/genesis.json:/opt/besu/genesis.json:ro
+      - ./nodes/validator-1/data:/opt/besu/data
+    ports:
+      - "127.0.0.1:8545:8545"
+      - "127.0.0.1:8546:8546"
+      - "30303:30303/tcp"
+      - "30303:30303/udp"
+    command:
+      - --data-path=/opt/besu/data
+      - --genesis-file=/opt/besu/genesis.json
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,TXPOOL,TRACE
+      - --rpc-http-cors-origins=all
+      - --rpc-ws-enabled
+      - --rpc-ws-host=0.0.0.0
+      - --rpc-ws-port=8546
+      - --rpc-ws-api=ETH,NET,WEB3
+      - --host-allowlist=*
+      - --tx-pool-no-local-priority=true
+
+  validator-2:
+    <<: *besu-common
+    container_name: ast-validator-2
+    depends_on:
+      - validator-1
+    volumes:
+      - ./config/genesis.json:/opt/besu/genesis.json:ro
+      - ./nodes/validator-2/data:/opt/besu/data
+    command:
+      - --data-path=/opt/besu/data
+      - --genesis-file=/opt/besu/genesis.json
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --p2p-port=30303
+      - --min-gas-price=0
+
+  validator-3:
+    <<: *besu-common
+    container_name: ast-validator-3
+    depends_on:
+      - validator-1
+    volumes:
+      - ./config/genesis.json:/opt/besu/genesis.json:ro
+      - ./nodes/validator-3/data:/opt/besu/data
+    command:
+      - --data-path=/opt/besu/data
+      - --genesis-file=/opt/besu/genesis.json
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --p2p-port=30303
+      - --min-gas-price=0
+
+  validator-4:
+    <<: *besu-common
+    container_name: ast-validator-4
+    depends_on:
+      - validator-1
+    volumes:
+      - ./config/genesis.json:/opt/besu/genesis.json:ro
+      - ./nodes/validator-4/data:/opt/besu/data
+    command:
+      - --data-path=/opt/besu/data
+      - --genesis-file=/opt/besu/genesis.json
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --p2p-port=30303
+      - --min-gas-price=0
+
+networks:
+  ast-besu-net:
+    name: ast-besu-net
+    driver: bridge
