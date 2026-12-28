@@ -4,6 +4,7 @@ pragma solidity 0.8.28;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 
@@ -18,10 +19,10 @@ interface IHypERC20Collateral {
 }
 
 /// @title ASTBridgeFeeRouter
-/// @notice Collects a capped bridge service fee (default 0.2%) routed to ASTMultiSig
+/// @notice Collects a capped bridge service fee (default 0.20%) routed to ASTMultiSig
 ///         before forwarding the net AST amount to Hyperlane's HypERC20Collateral.
-/// @dev ASTToken itself remains 0% transfer tax.
-contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
+/// @dev ASTToken itself remains 0% transfer tax. Requires OpenZeppelin Contracts v5.x.
+contract ASTBridgeFeeRouter is Ownable2Step, ReentrancyGuard, Pausable {
     using SafeERC20 for IERC20;
 
     uint256 public constant BPS_DENOMINATOR = 10_000;
@@ -50,6 +51,8 @@ contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
     );
     event TreasuryUpdated(address indexed oldTreasury, address indexed newTreasury);
     event FeeBpsUpdated(uint256 oldFeeBps, uint256 newFeeBps);
+    event TokensRescued(address indexed token, address indexed to, uint256 amount);
+    event ETHRescued(address indexed to, uint256 amount);
 
     constructor(
         address _astToken,
@@ -72,6 +75,7 @@ contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
         feeBps = _feeBps;
     }
 
+    /// @notice Allows Hyperlane Mailbox/IGP to refund excess native gas payments.
     receive() external payable {}
 
     function quoteBridge(uint32 destinationDomain, uint256 grossAmount)
@@ -99,6 +103,9 @@ contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
         uint256 gasQuote = collateral.quoteGasPayment(destinationDomain);
         if (msg.value < gasQuote) revert InsufficientGasPayment(gasQuote, msg.value);
 
+        // Exclude msg.value so only excess gas from this call is refunded (never stray ETH).
+        uint256 balanceBefore = address(this).balance - msg.value;
+
         astToken.safeTransferFrom(msg.sender, address(this), grossAmount);
 
         if (feeAmount > 0) {
@@ -113,9 +120,10 @@ contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
         );
         astToken.forceApprove(address(collateral), 0);
 
-        uint256 leftover = address(this).balance;
-        if (leftover > 0) {
-            (bool ok, ) = payable(msg.sender).call{value: leftover}("");
+        uint256 balanceAfter = address(this).balance;
+        if (balanceAfter > balanceBefore) {
+            uint256 refund = balanceAfter - balanceBefore;
+            (bool ok, ) = payable(msg.sender).call{value: refund}("");
             if (!ok) revert RefundFailed();
         }
 
@@ -140,6 +148,21 @@ contract ASTBridgeFeeRouter is Ownable, ReentrancyGuard, Pausable {
         if (_newFeeBps > MAX_FEE_BPS) revert InvalidFeeBps(_newFeeBps);
         emit FeeBpsUpdated(feeBps, _newFeeBps);
         feeBps = _newFeeBps;
+    }
+
+    function rescueERC20(address token, address to, uint256 amount) external onlyOwner {
+        if (token == address(0) || to == address(0)) revert ZeroAddress();
+        if (amount == 0) revert ZeroAmount();
+        IERC20(token).safeTransfer(to, amount);
+        emit TokensRescued(token, to, amount);
+    }
+
+    function rescueETH(address payable to, uint256 amount) external onlyOwner {
+        if (to == address(0)) revert ZeroAddress();
+        if (amount == 0) revert ZeroAmount();
+        (bool ok, ) = to.call{value: amount}("");
+        if (!ok) revert RefundFailed();
+        emit ETHRescued(to, amount);
     }
 
     function pause() external onlyOwner {
