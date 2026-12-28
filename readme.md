@@ -14,7 +14,7 @@
 
 - **Unified Portal & App (Thirdweb v5 Connect):** `https://connect.astnetwork.online`
 - **Main API / Legacy Web App:** `https://app.astnetwork.online` (Health: `/api/health`)
-- **Planned Sovereign Mainnet RPC:** `https://rpc.astnetwork.online` (`Chain ID 9041993` / `0x89f849`)
+- **Live Sovereign Mainnet RPC:** `https://rpc.astnetwork.online` (`Chain ID 9041993` / `0x89f849`)
 - **Planned Blockscout Explorer:** `https://explorer.astnetwork.online`
 - **X (Twitter):** `https://x.com/ASTNETWORKss`
 - **Telegram:** `https://t.me/ASTNetworkOfficial`
