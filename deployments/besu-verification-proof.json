@@ -1,0 +1,49 @@
+{
+  "network": "AST Network Mainnet",
+  "chainId": 9041993,
+  "rpc": "https://rpc.astnetwork.online",
+  "compiler": "0.8.28",
+  "evmVersion": "cancun",
+  "checkedAt": "2026-12-29T00:03:04.242Z",
+  "contracts": {
+    "ASTMultiSig": {
+      "address": "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd",
+      "hasCode": true,
+      "bytecodeBytes": 5096,
+      "sha256": "b70f2b13a77cc98134697786e466b59cc439f510db182a00cbe78b51a013b47c"
+    },
+    "ASTToken": {
+      "address": "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd",
+      "hasCode": true,
+      "bytecodeBytes": 4775,
+      "sha256": "4f8da54ec811360299058f120880b6c5fb5e1d5ffd922dbb232acf2a6338757c"
+    },
+    "GoldPriceOracle": {
+      "address": "0x8bDedD82A0c22436A7052244801d92dAf31d9412",
+      "hasCode": true,
+      "bytecodeBytes": 6269,
+      "sha256": "ecbddf3a10e20ca4a8c78b0e33722cdb08d0bf284c57a462a171961e80fdf1ac"
+    },
+    "ASTGoldTreasury": {
+      "address": "0x6c3Fa9883D6a04a2e8645E680BC4A6A244c0aAe4",
+      "hasCode": true,
+      "bytecodeBytes": 4676,
+      "sha256": "170ba3a13a9cb61d51defa0a9fd8c646533155bf77323ae33abbb8004e56a76e"
+    },
+    "ASTVaultsManager": {
+      "address": "0x314E79b76C25B2DCaaF85D5c9fA428dBD679f108",
+      "hasCode": true,
+      "bytecodeBytes": 10360,
+      "sha256": "845176d4ef965bd1bd162b6a74c2dba114958736579ca66ca42d53f63a2c8bc8"
+    },
+    "ASACollection": {
+      "address": "0x06291B33a7Ea83b1fCa0Da4DE8816b249B0Fdac3",
+      "hasCode": true,
+      "bytecodeBytes": 8501,
+      "sha256": "c00006d2b3699c78dc8b15dca80ab0e6eabb30f5b6e70e43ab8020315c59b1a6"
+    }
+  },
+  "buildInfoFiles": [
+    "fd22760b0f467f78a29a9487f144ad17.json"
+  ]
+}
