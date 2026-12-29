@@ -1,0 +1,19 @@
+{
+  "network": "besu",
+  "chainId": 9041993,
+  "label": "AST Network Mainnet",
+  "deployer": "0x915e78844c225245b1A5D20e98045D5dE8617571",
+  "treasury": "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd",
+  "deployedAt": "2026-12-29T17:17:55.614Z",
+  "config": {
+    "tokenFeeWei": "0",
+    "nftFeeWei": "0",
+    "nftFeeBps": 100,
+    "multiTokenFeeWei": "0"
+  },
+  "contracts": {
+    "ASTTokenFactory": "0x4A169d10b3575741814ae4859D601ec16Bb57F3d",
+    "ASTNFTFactory": "0x614139B972d8Ef61715cF5ac780dD8B23B6F55Fa",
+    "ASTMultiTokenFactory": "0xbB16032BBB9B9Cb0a77Defc4C43338246DBa430b"
+  }
+}
