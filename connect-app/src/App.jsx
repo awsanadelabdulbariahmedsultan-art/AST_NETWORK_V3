@@ -1,3 +1,4 @@
+import LaunchpadStudio from "./LaunchpadStudio.jsx";
 import React, { useEffect, useState } from "react";
 import { createThirdwebClient } from "thirdweb";
 import { sepolia } from "thirdweb/chains";
@@ -752,6 +753,7 @@ export default function App() {
           <span>{t.discover}</span>
         </button>
       </nav>
-    </div>
+      <LaunchpadStudio client={client} />
+</div>
   );
 }
