@@ -17,6 +17,9 @@ const F = {
   ASTMultiTokenFactory: "0xbB16032BBB9B9Cb0a77Defc4C43338246DBa430b",
 };
 const CORE = [
+  ["ASTSwap", "0xbfb17dbe412D3197c5e8421356213f6CFAEF5064"],
+  ["ASTLaunchpadSale", "0x5c474Bd03f44f825a531698517739eC5a06a6B62"],
+  ["AWSAN DEW (ADEW)", "0x773957447ab638503b90862a31d913787d28adcf"],
   ["ASTMultiSig", "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd"],
   ["ASTToken", "0x00a56c683577C1da6e72Cb2A6e32772EccBdf8Dd"],
   ["GoldPriceOracle", "0x8bDedD82A0c22436A7052244801d92dAf31d9412"],
@@ -109,7 +112,7 @@ export default function LaunchpadStudio({ client }) {
         {res && <div style={{ marginTop: 12, padding: 12, borderRadius: 10, border: "1px solid #16c784", fontSize: 13 }}><b>Deployed via {res.fn}</b> — <a href={`${EX}/tx/${res.tx}`} target="_blank" rel="noreferrer" style={{ color: "#d4af37" }}>View Tx on Explorer ↗</a></div>}
       </div>
       <div style={card}>
-        <h3 style={{ margin: "0 0 10px", color: "#d4af37", fontSize: 15 }}>Verified Official Contracts (10/10)</h3>
+        <h3 style={{ margin: "0 0 10px", color: "#d4af37", fontSize: 15 }}>Verified Official Contracts (12 + ADEW)</h3>
         {[...Object.entries(F), ...CORE].map(([n, a]) => (
           <div key={a} style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,.06)", fontSize: 12 }}>
             <span><b style={{ color: "#16c784" }}>✓</b> {n}</span>
