@@ -1,0 +1,16 @@
+name: Deploy Connect to Render
+on:
+  push:
+    branches: [main]
+    paths: ["connect-app/**"]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK"
+          curl -fsS -X POST "$HOOK"
