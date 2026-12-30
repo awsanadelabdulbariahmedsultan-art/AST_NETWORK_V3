@@ -15,7 +15,7 @@
 - **Unified Portal & App (Thirdweb v5 Connect):** `https://connect.astnetwork.online`
 - **Main API / Legacy Web App:** `https://app.astnetwork.online` (Health: `/api/health`)
 - **Live Sovereign Mainnet RPC:** `https://rpc.astnetwork.online` (`Chain ID 9041993` / `0x89f849`)
-- **Planned Blockscout Explorer:** `https://explorer.astnetwork.online`
+- **Live Blockscout Explorer:** `https://explorer.astnetwork.online`
 - **X (Twitter):** `https://x.com/ASTNETWORKss`
 - **Telegram:** `https://t.me/ASTNetworkOfficial`
 - **GitHub:** `https://github.com/awsanadelabdulbariahmedsultan-art/AST_NETWORK_V3`
@@ -223,3 +223,10 @@ docker compose up --build
 - [دليل إصدار تطبيق Android وiOS من المشروع](https://www.google.com/search?q=docs%2FMOBILE_RELEASE_GUIDE.md)
 - [اقتصاديات العملة وإثبات الاحتياطي](https://www.google.com/search?q=docs%2FTOKENOMICS.md)
 - [سياسة الأمان وقائمة ما قبل الإطلاق](https://www.google.com/search?q=SECURITY.md)
+
+## Verified Launchpad Factories (AST Mainnet 9041993)
+- `ASTTokenFactory`: `0x4A169d10b3575741814ae4859D601ec16Bb57F3d`
+- `ASTNFTFactory`: `0x85b063aB101BbC9a66A34c267904a0633b3b465A`
+- `ASTNFTRoyaltyFactory`: `0x65E78b2f4FA902B8Ba7b6069837cA1009f196EDf`
+- `ASTMultiTokenFactory`: `0xbB16032BBB9B9Cb0a77Defc4C43338246DBa430b`
+- Legacy/Deprecated (do not use): `0x614139B972d8Ef61715cf5ac780dB8B23B6F55Fa`
