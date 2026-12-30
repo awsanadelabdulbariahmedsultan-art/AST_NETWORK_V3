@@ -13,7 +13,7 @@ const EX = "https://explorer.astnetwork.online";
 const F = {
   ASTTokenFactory: "0x4A169d10b3575741814ae4859D601ec16Bb57F3d",
   ASTNFTFactory: "0x85b063aB101BbC9a66A34c267904a0633b3b465A",
-  ASTNFTRoyaltyFactory: "0x65E78b2f4FA902B8Ba7b6069837cA1009f196EDf",
+  ASTNFTRoyaltyFactory: "0x65E78b2f4FA902B8bA7b6069837cA1009f196EDf",
   ASTMultiTokenFactory: "0xbB16032BBB9B9Cb0a77Defc4C43338246DBa430b",
 };
 const CORE = [
