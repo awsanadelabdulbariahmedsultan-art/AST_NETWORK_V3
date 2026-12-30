@@ -102,7 +102,7 @@ const COPY = {
     assets: "الأصول",
     discover: "اكتشف",
     connectFull: "دخول / ربط المحفظة (Google • بريد • +500 محفظة)",
-    connectedBalance: "الرصيد المتصل (Ethereum Sepolia)",
+    connectedBalance: "الرصيد المتصل (AST Network • 9041993)",
     notConnected: "سجّل الدخول أو اربط محفظتك لعرض رصيدك الفعلي والإرسال/الاستلام.",
     livePrices: "الأسعار المباشرة (CoinGecko)",
     refresh: "تحديث",
@@ -119,7 +119,7 @@ const COPY = {
     maxSupply: "الحد الأقصى الثابت",
     transferTax: "ضريبة التحويل",
     activeNet: "الشبكة النشطة",
-    plannedNet: "الشبكة السيادية القادمة",
+    plannedNet: "الشبكة السيادية النشطة",
     eco: "المنظومة",
     bridge: "الجسر",
     devs: "المطورون",
@@ -145,7 +145,7 @@ const COPY = {
     assets: "Assets",
     discover: "Discover",
     connectFull: "Sign In / Connect (Google • Email • 500+ Wallets)",
-    connectedBalance: "Connected Balance (Ethereum Sepolia)",
+    connectedBalance: "Connected Balance (AST Network • 9041993)",
     notConnected: "Sign in or connect your wallet to view real balances and send/receive.",
     livePrices: "Live Prices (CoinGecko)",
     refresh: "Refresh",
@@ -575,7 +575,7 @@ export default function App() {
               </div>
               <div className="kv-row">
                 <span className="muted">{t.activeNet}</span>
-                <strong>Ethereum Sepolia (11155111)</strong>
+                <strong>AST Network Mainnet (9041993)</strong>
               </div>
               <div className="kv-row">
                 <span className="muted">{t.plannedNet}</span>
@@ -753,6 +753,7 @@ export default function App() {
           <span>{t.discover}</span>
         </button>
       </nav>
+      <a href="#launchpad-studio" style={{position:"fixed",left:14,bottom:74,zIndex:999,background:"#d4af37",color:"#080c14",fontWeight:700,fontSize:12,padding:"8px 14px",borderRadius:999,textDecoration:"none",boxShadow:"0 4px 16px rgba(0,0,0,0.45)"}}>🚀 المصانع</a>
       <LaunchpadStudio client={client} />
 </div>
   );
