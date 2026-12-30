@@ -65,18 +65,18 @@ export default function LaunchpadStudio({ client }) {
       const d = Math.min(18, Math.max(0, Number(decimals) || 18));
       let tx, fn = "ASTTokenFactory";
       if (mode === "ERC20_FIXED") {
-        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTTokenFactory }), method: "function createFixedToken(string,string,uint256,uint8) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), pu(supply, d), d], value: 0n });
+        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTTokenFactory.toLowerCase() }), method: "function createFixedToken(string,string,uint256,uint8) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), pu(supply, d), d], value: 0n });
       } else if (mode === "ERC20_MINTABLE") {
-        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTTokenFactory }), method: "function createMintableToken(string,string,uint256,uint256,uint8) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), pu(supply, d), pu(maxCap, d), d], value: 0n });
+        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTTokenFactory.toLowerCase() }), method: "function createMintableToken(string,string,uint256,uint256,uint8) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), pu(supply, d), pu(maxCap, d), d], value: 0n });
       } else if (mode === "ERC721") {
         fn = "ASTNFTFactory";
-        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTNFTFactory }), method: "function createERC721(string,string,uint256,uint256,string) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), BigInt(maxSupply || "0"), pu(mintPrice, 18), baseURI.trim()], value: 0n });
+        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTNFTFactory.toLowerCase() }), method: "function createERC721(string,string,uint256,uint256,string) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), BigInt(maxSupply || "0"), pu(mintPrice, 18), baseURI.trim()], value: 0n });
       } else if (mode === "ERC721_ROYALTY") {
         fn = "ASTNFTRoyaltyFactory";
-        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTNFTRoyaltyFactory }), method: "function createERC721Royalty(string,string,uint256,uint256,string,address,uint96) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), BigInt(maxSupply || "0"), pu(mintPrice, 18), baseURI.trim(), account.address, BigInt(bps || "500")], value: 0n });
+        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTNFTRoyaltyFactory.toLowerCase() }), method: "function createERC721Royalty(string,string,uint256,uint256,string,address,uint96) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), BigInt(maxSupply || "0"), pu(mintPrice, 18), baseURI.trim(), account.address, BigInt(bps || "500")], value: 0n });
       } else {
         fn = "ASTMultiTokenFactory";
-        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTMultiTokenFactory }), method: "function createERC1155(string,string,string) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), baseURI.trim()], value: 0n });
+        tx = prepareContractCall({ contract: getContract({ client, chain: AST, address: F.ASTMultiTokenFactory.toLowerCase() }), method: "function createERC1155(string,string,string) payable returns (address)", params: [name.trim(), symbol.trim().toUpperCase(), baseURI.trim()], value: 0n });
       }
       const s = await sendTransaction({ transaction: tx, account });
       setRes({ tx: s.transactionHash, fn });
