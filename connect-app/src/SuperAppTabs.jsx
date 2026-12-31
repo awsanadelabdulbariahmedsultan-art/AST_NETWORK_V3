@@ -1,3 +1,4 @@
+import BridgeAndSwapTools from "./BridgeAndSwapTools";
 import { useState } from "react";
 import { defineChain, getContract, prepareContractCall, sendTransaction } from "thirdweb";
 import { useActiveAccount } from "thirdweb/react";
@@ -100,6 +101,7 @@ export default function SuperAppTabs({ client }) {
 
       {msg && <div style={{ marginTop: 10, fontSize: 12, color: tx ? "#4ade80" : "#fbbf24", wordBreak: "break-word" }}>{msg}</div>}
       {tx && <a href={`https://explorer.astnetwork.online/tx/${tx}`} target="_blank" rel="noreferrer" style={{ display: "block", marginTop: 4, fontSize: 12, color: "#d4af37" }}>عرض المعاملة على المستكشف ↗</a>}
+      <BridgeAndSwapTools />
     </div>
   );
 }
