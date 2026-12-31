@@ -1,4 +1,5 @@
 import LaunchpadStudio from "./LaunchpadStudio.jsx";
+import SuperAppTabs from "./SuperAppTabs.jsx";
 import React, { useEffect, useState } from "react";
 import { createThirdwebClient } from "thirdweb";
 import { sepolia } from "thirdweb/chains";
@@ -755,6 +756,7 @@ export default function App() {
       </nav>
       <a href="#launchpad-studio" style={{position:"fixed",left:14,bottom:74,zIndex:999,background:"#d4af37",color:"#080c14",fontWeight:700,fontSize:12,padding:"8px 14px",borderRadius:999,textDecoration:"none",boxShadow:"0 4px 16px rgba(0,0,0,0.45)"}}>🚀 المصانع</a>
       <LaunchpadStudio client={client} />
+          <SuperAppTabs client={client} />
 </div>
   );
 }
