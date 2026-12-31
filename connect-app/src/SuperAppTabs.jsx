@@ -93,7 +93,8 @@ export default function SuperAppTabs({ client }) {
         <div style={{ fontSize: 13, lineHeight: 1.7, color: "#cbd5e1" }}>
           <b style={{ color: "#d4af37" }}>جسر متعدد الشبكات (Hyperlane Warp Route)</b><br />
           الحالة: <b>قريباً — قيد التجهيز</b> (لن نفتح النقل الحي قبل نقل ملكية العقود لمحفظة نظيفة وتشغيل الـ Relayer).<br />
-          الشبكات المستهدفة: AST Mainnet (9041993) ⇄ Base • BSC • Polygon • Ethereum • Arbitrum.
+          الشبكات المستهدفة: AST Mainnet (9041993) ⇄ Base • BSC • Polygon • Ethereum • Arbitrum.<br />
+          <div style={{ marginTop: 10, padding: "8px 10px", borderRadius: 10, border: "1px solid #334155", fontSize: 12 }}>عقد توجيه الرسوم الموثّق (<b>ASTBridgeFeeRouter</b> — 0.05%: 30% / 70% ASTMultiSig):<br /><a href="https://explorer.astnetwork.online/address/0x2126cB6D7fF00A8771287CF44301341c61ADf2A6" target="_blank" rel="noreferrer" style={{ color: "#d4af37", wordBreak: "break-all" }}>0x2126cB6D7fF00A8771287CF44301341c61ADf2A6</a><br /><span style={{ color: "#94a3b8" }}>bridgeTarget: address(0) — بانتظار Hyperlane Warp Route</span></div>
         </div>
       )}
 

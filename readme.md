@@ -230,3 +230,14 @@ docker compose up --build
 - `ASTNFTRoyaltyFactory`: `0x65E78b2f4FA902B8Ba7b6069837cA1009f196EDf`
 - `ASTMultiTokenFactory`: `0xbB16032BBB9B9Cb0a77Defc4C43338246DBa430b`
 - Legacy/Deprecated (do not use): `0x614139B972d8Ef61715cf5ac780dB8B23B6F55Fa`
+
+## Verified Super-App, Bridge Router & Pilot Launches (AST Mainnet 9041993)
+
+| Contract | Address | Details | Status |
+| --- | --- | --- | --- |
+| ASTSwap | `0xbfb17dbe412D3197c5e8421356213f6CFAEF5064` | DEX (`0.30%` / `30 bps`) | Verified |
+| ASTLaunchpadSale | `0x5c474Bd03f44f825a531698517739eC5a06a6B62` | Direct Sale (`1%` / `100 bps`) | Verified |
+| ASTBridgeFeeRouter | `0x2126cB6D7fF00A8771287CF44301341c61ADf2A6` | `0.05%` (`30%` founder / `70%` ASTMultiSig); `bridgeTarget=address(0)` pending Hyperlane | Verified |
+| ADEW (`ASTLaunchedERC20`) | `0x773957447aB638503b90862A31d913787D28adcf` | `100,000,000 ADEW` | Exact Match |
+| ASTNFT (`ASTLaunchedERC721Royalty`) | `0x8Bfb6F11305777Bb6fee3A1630e4d35d9dDD90CC` | `10,000` max, `10 AST`, `5%` royalty | Exact Match |
+| ADEWNFT (`ASTLaunchedERC721Royalty`) | `0x6D8d69a91C6E03417817C8ADf66624E68BC7403E` | `10,000` max, `10 AST`, `5%` royalty | Exact Match |
