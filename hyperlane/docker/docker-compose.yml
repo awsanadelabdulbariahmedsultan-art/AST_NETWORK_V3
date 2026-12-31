@@ -1,0 +1,31 @@
+services:
+  relayer:
+    image: gcr.io/abacus-labs-dev/hyperlane-agent:agents-v1.0.0
+    container_name: ast-hyperlane-relayer
+    restart: unless-stopped
+    command:
+      - ./relayer
+      - --relayChains
+      - astnetwork,base,bsc,polygon,arbitrum
+      - --db
+      - /hyperlane_db
+    env_file:
+      - .env
+    volumes:
+      - ./hyperlane_db:/hyperlane_db
+      - ../registry:/registry:ro
+  validator:
+    image: gcr.io/abacus-labs-dev/hyperlane-agent:agents-v1.0.0
+    container_name: ast-hyperlane-validator
+    restart: unless-stopped
+    command:
+      - ./validator
+      - --originChainName
+      - astnetwork
+      - --db
+      - /validator_db
+    env_file:
+      - .env
+    volumes:
+      - ./validator_db:/validator_db
+      - ../registry:/registry:ro
