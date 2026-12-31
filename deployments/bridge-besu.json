@@ -1,0 +1,10 @@
+{
+  "chainId": 9041993,
+  "ASTBridgeFeeRouter": "0x2126cB6D7fF00A8771287CF44301341c61ADf2A6",
+  "treasury": "0xB636D3E19d1E61460367C2aeC1D7e171978eeaBd",
+  "founderWallet": "0x915e78844c225245b1A5D20e98045D5dE8617571",
+  "owner": "0x915e78844c225245b1A5D20e98045D5dE8617571",
+  "feeBps": 5,
+  "founderShareBps": 3000,
+  "maxFeeBps": 50
+}
