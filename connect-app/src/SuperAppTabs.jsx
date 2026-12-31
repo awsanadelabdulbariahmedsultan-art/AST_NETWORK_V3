@@ -8,7 +8,7 @@ const SALE = "0x5c474bd03f44f825a531698517739ec5a06a6b62";
 const ADEW = "0x773957447ab638503b90862a31d913787d28adcf";
 const pu = (v, d = 18) => { const [i, f = ""] = String(v || "0").trim().split("."); return BigInt(i || "0") * 10n ** BigInt(d) + BigInt((f + "0".repeat(d)).slice(0, d)); };
 
-const box = { background: "#0f172a", border: "1px solid rgba(212,175,55,0.35)", borderRadius: 16, padding: 16, margin: "16px auto", maxWidth: 460, color: "#fff", direction: "rtl" };
+const box = { background: "#0f172a", border: "1px solid rgba(212,175,55,0.35)", borderRadius: 16, padding: 16, margin: "16px auto 96px", maxWidth: 460, color: "#fff", direction: "rtl" };
 const inp = { width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #334155", background: "#080c14", color: "#fff", marginTop: 8, boxSizing: "border-box", fontSize: 13 };
 const btn = { width: "100%", padding: "11px", borderRadius: 10, border: "none", background: "#d4af37", color: "#080c14", fontWeight: 700, marginTop: 10, cursor: "pointer" };
 const sub = { ...btn, background: "#1e293b", color: "#d4af37", border: "1px solid #d4af37" };
