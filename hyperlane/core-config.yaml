@@ -1,0 +1,12 @@
+owner: "0x0B72F8261d8bcF99d24Ab051dc6d40AdB5fbc35d"
+defaultIsm:
+  type: trustedRelayerIsm
+  relayer: "0x0B72F8261d8bcF99d24Ab051dc6d40AdB5fbc35d"
+defaultHook:
+  type: merkleTreeHook
+requiredHook:
+  owner: "0x0B72F8261d8bcF99d24Ab051dc6d40AdB5fbc35d"
+  type: protocolFee
+  beneficiary: "0x0B72F8261d8bcF99d24Ab051dc6d40AdB5fbc35d"
+  maxProtocolFee: "100000000000000000"
+  protocolFee: "0"
