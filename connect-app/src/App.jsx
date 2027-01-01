@@ -1,3 +1,5 @@
+import MyAssetsPanel from "./MyAssetsPanel";
+import GlobalMarketsPanel from "./GlobalMarketsPanel";
 import LaunchpadStudio from "./LaunchpadStudio.jsx";
 import SuperAppTabs from "./SuperAppTabs.jsx";
 import ThemeSwitcher from "./ThemeSwitcher.jsx";
@@ -758,6 +760,8 @@ export default function App() {
       <a href="#launchpad-studio" style={{position:"fixed",left:14,bottom:74,zIndex:999,background:"#d4af37",color:"#080c14",fontWeight:700,fontSize:12,padding:"8px 14px",borderRadius:999,textDecoration:"none",boxShadow:"0 4px 16px rgba(0,0,0,0.45)"}}>🚀 المصانع</a>
       <LaunchpadStudio client={client} />
           <SuperAppTabs client={client} />
+      <MyAssetsPanel />
+      <GlobalMarketsPanel />
           <ThemeSwitcher />
 </div>
   );
