@@ -19,7 +19,8 @@ export default function GlobalMarketsPanel(){
     if(!API)return;
     fetch(`${API}/api/markets/health`).then(r=>r.ok?r.json():null).then(d=>d&&setHealth(d)).catch(()=>{});
   },[]);
-  const active=Boolean(health?.providers?.[prov]);
+  const demo=Boolean(health?.demoMode);
+  const active=Boolean(health?.providers?.[prov])||demo;
   const getQuote=async(s)=>{
     setSym(s); setQuote(null);
     if(!API)return setMsg("بانتظار ضبط VITE_MARKETS_API_URL.");
@@ -36,6 +37,7 @@ export default function GlobalMarketsPanel(){
     setBusy(false);
   };
   return(<div style={card}>
+    {demo&&!health?.providers?.[prov]&&<div style={{background:"rgba(245,158,11,0.16)",border:"1px solid #f59e0b",color:"#fbbf24",borderRadius:8,padding:"6px 8px",fontSize:11,marginBottom:8}}>وضع تجريبي (DEMO / محاكاة فقط) — ليس تداولاً حقيقياً حتى ربط وسيط مرخّص.</div>}
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
       <b style={{color:"#d4af37",fontSize:14}}>الأسواق والصناديق العالمية (Stocks & ETFs)</b>
       <span style={{fontSize:11,color:API?"#4ade80":"#fbbf24"}}>{API?"● متصل بالخادم الخلفي":"● غير متصل"}</span>
