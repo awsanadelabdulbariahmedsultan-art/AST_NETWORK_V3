@@ -112,7 +112,7 @@ export default function LaunchpadStudio({ client }) {
         {res && <div style={{ marginTop: 12, padding: 12, borderRadius: 10, border: "1px solid #16c784", fontSize: 13 }}><b>Deployed via {res.fn}</b> — <a href={`${EX}/tx/${res.tx}`} target="_blank" rel="noreferrer" style={{ color: "#d4af37" }}>View Tx on Explorer ↗</a></div>}
       </div>
       <div style={card}>
-        <h3 style={{ margin: "0 0 10px", color: "#d4af37", fontSize: 15 }}>Verified Official Contracts (12 + ADEW)</h3>
+        <h3 style={{ margin: "0 0 10px", color: "#d4af37", fontSize: 15 }}>Verified Official Contracts (16/16 + Hyperlane Core)</h3>
         {[...Object.entries(F), ...CORE].map(([n, a]) => (
           <div key={a} style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,.06)", fontSize: 12 }}>
             <span><b style={{ color: "#16c784" }}>✓</b> {n}</span>
