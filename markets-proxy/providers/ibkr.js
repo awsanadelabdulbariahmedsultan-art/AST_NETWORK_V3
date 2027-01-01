@@ -1,0 +1,6 @@
+export const isConfigured=()=>Boolean(process.env.IBKR_BASE_URL&&process.env.IBKR_ACCOUNT_ID);
+const base=()=>process.env.IBKR_BASE_URL.replace(/\/$/,"");
+const hdr=()=>{const h={"Content-Type":"application/json"};if(process.env.IBKR_BEARER_TOKEN)h.Authorization="Bearer "+process.env.IBKR_BEARER_TOKEN;return h;};
+export async function quote(symbol){const s=symbol.toUpperCase();const r=await fetch(base()+"/iserver/secdef/search?symbol="+encodeURIComponent(s),{headers:hdr()});const d=await r.json();if(!r.ok)throw new Error("ibkr search error");return {provider:"ibkr",symbol:s,matches:Array.isArray(d)?d.slice(0,3):[],price:null};}
+export async function positions(){const r=await fetch(base()+"/portfolio/"+encodeURIComponent(process.env.IBKR_ACCOUNT_ID)+"/positions/0",{headers:hdr()});const d=await r.json();if(!r.ok)throw new Error("ibkr positions error");return d;}
+export async function placeOrder({symbol,qty,side,conid}){if(!conid)throw new Error("IBKR requires conid for order execution");const r=await fetch(base()+"/iserver/account/"+encodeURIComponent(process.env.IBKR_ACCOUNT_ID)+"/orders",{method:"POST",headers:hdr(),body:JSON.stringify({orders:[{conid:Number(conid),side:side.toUpperCase(),orderType:"MKT",quantity:Number(qty),tif:"DAY"}]})});const d=await r.json();if(!r.ok)throw new Error("ibkr order error");return {provider:"ibkr",result:d};}
