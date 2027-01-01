@@ -39,6 +39,16 @@ const MODES = [
   ["ERC1155", "ERC-1155 Multi"],
 ];
 
+const EXTRA_CHAINS = [
+  defineChain({ id: 4663, name: "Robinhood Chain", rpc: "https://rpc.mainnet.chain.robinhood.com", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, blockExplorers: [{ name: "Blockscout", url: "https://robinhoodchain.blockscout.com" }] }),
+  defineChain({ id: 1, name: "Ethereum", rpc: "https://ethereum-rpc.publicnode.com", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 } }),
+  defineChain({ id: 8453, name: "Base", rpc: "https://mainnet.base.org", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 } }),
+  defineChain({ id: 56, name: "BSC", rpc: "https://bsc-dataseed.binance.org", nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 } }),
+  defineChain({ id: 137, name: "Polygon", rpc: "https://polygon-bor-rpc.publicnode.com", nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 } }),
+  defineChain({ id: 42161, name: "Arbitrum", rpc: "https://arb1.arbitrum.io/rpc", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 } }),
+];
+const ALL_CHAINS = [AST, ...EXTRA_CHAINS];
+
 export default function LaunchpadStudio({ client }) {
   const account = useActiveAccount();
   const switchChain = useSwitchActiveWalletChain();
@@ -91,7 +101,7 @@ export default function LaunchpadStudio({ client }) {
       <div style={card}>
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
           <div><b style={{ color: "#d4af37", fontSize: 12 }}>AST MAINNET • 9041993</b><h2 style={{ margin: "4px 0" }}>Token &amp; NFT Launchpad Studio</h2><small style={{ color: "#9ca3af" }}>Launch Fee: <b style={{ color: "#16c784" }}>0 AST</b> • NFT Mint Fee: 1%</small></div>
-          {client && <ConnectButton client={client} chain={AST} />}
+          {client && <ConnectButton client={client} chain={AST} chains={ALL_CHAINS} />}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
           {MODES.map(([id, label]) => (
