@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { defineChain, getContract, prepareContractCall, readContract, sendTransaction } from "thirdweb";
 import { useActiveAccount } from "thirdweb/react";
 
@@ -32,6 +32,37 @@ export default function SuperAppTabs({ client }) {
   const [fromNet, setFromNet] = useState("astnetwork");
   const [toNet, setToNet] = useState("astnetwork");
   const [tokList, setTokList] = useState(TOKENS);
+  useEffect(() => {
+    let alive = true;
+    const syncVerified = async () => {
+      try {
+        const r = await fetch("https://explorer.astnetwork.online/api/v2/tokens?type=ERC-20");
+        if (!r.ok) return;
+        const d = await r.json();
+        const items = (d.items || []).slice(0, 25);
+        const added = [];
+        for (const it of items) {
+          const a = (it.address || it.address_hash || "").toLowerCase();
+          const sy = it.symbol || "";
+          if (!a || !sy) continue;
+          const sr = await fetch("https://explorer.astnetwork.online/api/v2/smart-contracts/" + a);
+          if (!sr.ok) continue;
+          const sc = await sr.json();
+          if (sc.is_verified === true) added.push({ s: sy, a });
+        }
+        if (!alive || !added.length) return;
+        setTokList((prev) => {
+          const seen = new Set(prev.map((x) => x.a.toLowerCase()));
+          const next = [...prev];
+          for (const t of added) { if (!seen.has(t.a)) { seen.add(t.a); next.push(t); } }
+          return next.length === prev.length ? prev : next;
+        });
+      } catch {}
+    };
+    syncVerified();
+    const id = setInterval(syncVerified, 30000);
+    return () => { alive = false; clearInterval(id); };
+  }, []);
   const [impAddr, setImpAddr] = useState("");
   const [impInfo, setImpInfo] = useState(null);
   const [tokIn, setTokIn] = useState(AST);
