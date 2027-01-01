@@ -11,7 +11,7 @@ const ROUTER = "0x2126cb6d7ff00a8771287cf44301341c61adf2a6";
 const MAILBOX = "0x4438651c34b4038ac2aded68e1b941fde81cb292";
 const TOKENS = [{ s: "AST", a: AST }, { s: "ADEW", a: ADEW }];
 const BASE_NETS = [
-  { id: "astnetwork", n: "AST Network" },
+  { id: "astnetwork", n: "AST Network (9041993)" },
   { id: "robinhood", n: "Robinhood (4663)" },
   { id: "base", n: "Base (8453)" },
   { id: "bsc", n: "BSC (56)" },
@@ -31,6 +31,9 @@ export default function SuperAppTabs({ client }) {
   const [nets, setNets] = useState(BASE_NETS);
   const [fromNet, setFromNet] = useState("astnetwork");
   const [toNet, setToNet] = useState("astnetwork");
+  const [tokList, setTokList] = useState(TOKENS);
+  const [impAddr, setImpAddr] = useState("");
+  const [impInfo, setImpInfo] = useState(null);
   const [tokIn, setTokIn] = useState(AST);
   const [tokOut, setTokOut] = useState(ADEW);
   const [amt, setAmt] = useState("100");
@@ -119,6 +122,32 @@ export default function SuperAppTabs({ client }) {
       try { await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x" + c.chainId.toString(16), chainName: c.name, nativeCurrency: c.nativeCurrency || { name: "ETH", symbol: "ETH", decimals: 18 }, rpcUrls: [rpc] }] }); setMsg("تمت إضافة " + c.name + " للقائمة و MetaMask ✅"); } catch (e) { setMsg(e?.message || "أُضيفت للقائمة فقط"); }
     } else setMsg("تمت إضافة " + c.name + " للقائمة ✅");
   };
+  const importTokenOrNft = async () => {
+    const addr = impAddr.trim();
+    if (!addr.startsWith("0x") || addr.length !== 42) return setMsg("أدخل عنوان عقد صحيح (0x...)");
+    setMsg("جاري فحص التوثيق على Blockscout..."); setImpInfo(null);
+    try {
+      const [scRes, tkRes] = await Promise.all([
+        fetch("https://explorer.astnetwork.online/api/v2/smart-contracts/" + addr),
+        fetch("https://explorer.astnetwork.online/api/v2/tokens/" + addr),
+      ]);
+      const sc = scRes.ok ? await scRes.json() : {};
+      const tk = tkRes.ok ? await tkRes.json() : {};
+      const verified = Boolean(sc.is_verified);
+      const isNft = (tk.type || "").includes("721") || (tk.type || "").includes("1155");
+      const sym = tk.symbol || sc.name || "UNKNOWN";
+      const name = tk.name || sc.name || addr.slice(0, 10);
+      setImpInfo({ addr, sym, name, type: tk.type || "CONTRACT", verified, isNft });
+      if (!verified) return setMsg("⚠️ عقد غير موثّق على Blockscout — لم يُضَف للقائمة الرسمية");
+      if (!isNft && !tokList.some((x) => x.a.toLowerCase() === addr.toLowerCase())) {
+        setTokList([...tokList, { s: sym, a: addr.toLowerCase() }]);
+      }
+      if (!isNft && window.ethereum) {
+        try { await window.ethereum.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: addr, symbol: sym, decimals: Number(tk.decimals || 18) } } }); } catch {}
+      }
+      setMsg(isNft ? "✅ NFT موثّق على Blockscout: " + sym : "✅ توكن موثّق وأُضيف للقائمة: " + sym);
+    } catch { setMsg("تعذّر الاتصال بـ Blockscout للتحقق"); }
+  };
   const addCustomNet = async () => {
     if (!cId || !cRpc || !cName) return setMsg("أكمل الاسم و Chain ID و RPC");
     const idNum = Number(cId);
@@ -175,7 +204,7 @@ export default function SuperAppTabs({ client }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <input style={numInp} value={amt} onChange={(e) => setAmt(e.target.value)} placeholder="0.0" />
               <select style={sel} value={tokIn} onChange={(e) => setTokIn(e.target.value)}>
-                {TOKENS.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
+                {tokList.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
               </select>
             </div>
           </div>
@@ -196,7 +225,7 @@ export default function SuperAppTabs({ client }) {
                 {isCross ? (Number(amt || 0) * 0.9995).toFixed(4) : "حساب تلقائي"}
               </div>
               <select style={sel} value={tokOut} onChange={(e) => setTokOut(e.target.value)}>
-                {TOKENS.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
+                {tokList.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
               </select>
             </div>
           </div>
@@ -230,6 +259,18 @@ export default function SuperAppTabs({ client }) {
           </details>
 
           <details style={{ marginTop: 10, fontSize: 12, color: "#94a3b8" }}>
+            <summary style={{ cursor: "pointer", color: "#4ade80" }}>+ استيراد توكن أو NFT (فحص توثيق إلزامي)</summary>
+            <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={impAddr} onChange={(e) => setImpAddr(e.target.value)} placeholder="عنوان عقد التوكن أو NFT (0x...)" />
+              <button style={ghost} onClick={importTokenOrNft}>فحص التوثيق واستيراد (Token / NFT)</button>
+              {impInfo && (
+                <div style={{ padding: 8, borderRadius: 10, background: "rgba(15,23,42,0.8)", border: "1px solid " + (impInfo.verified ? "#16a34a" : "#dc2626"), color: impInfo.verified ? "#4ade80" : "#fca5a5" }}>
+                  <b>{impInfo.verified ? "✓ موثّق" : "⚠️ غير موثّق — محجوب عن القائمة الرسمية"}</b> — {impInfo.name} ({impInfo.sym}) [{impInfo.type}]
+                </div>
+              )}
+            </div>
+          </details>
+          <details style={{ marginTop: 10, fontSize: 12, color: "#94a3b8" }}>
             <summary style={{ cursor: "pointer", color: "#cbd5e1" }}>إدارة السيولة والعقود التقنية</summary>
             <div style={{ marginTop: 8, lineHeight: 1.8 }}>
               Pools: <a href={`https://explorer.astnetwork.online/address/${SWAP}#writeContract`} target="_blank" rel="noreferrer" style={{ color: "#f3cf65" }}>ASTSwap (createPool / addLiquidity) ↗</a><br />
@@ -257,7 +298,7 @@ export default function SuperAppTabs({ client }) {
             <summary style={{ cursor: "pointer", color: "#cbd5e1" }}>إنشاء طرح جديد (للمشاريع)</summary>
             <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
               <select style={sel} value={newTok} onChange={(e) => setNewTok(e.target.value)}>
-                {TOKENS.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
+                {tokList.map((t) => <option key={t.a} value={t.a}>{t.s}</option>)}
               </select>
               <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={salePrice} onChange={(e) => setSalePrice(e.target.value)} placeholder="السعر لكل توكن (AST)" />
               <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={saleAmt} onChange={(e) => setSaleAmt(e.target.value)} placeholder="الكمية" />
