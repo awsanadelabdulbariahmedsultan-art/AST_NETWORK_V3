@@ -134,7 +134,7 @@ export default function SuperAppTabs({ client }) {
       const sc = scRes.ok ? await scRes.json() : {};
       const tk = tkRes.ok ? await tkRes.json() : {};
       const verified = Boolean(sc.is_verified);
-      const isNft = (tk.type || "").includes("721") || (tk.type || "").includes("1155");
+      const isNft = (tk.type || "").includes("721") || (tk.type || "").includes("1155") || (sc.name || "").includes("ERC721") || (sc.name || "").includes("ERC1155");
       const sym = tk.symbol || sc.name || "UNKNOWN";
       const name = tk.name || sc.name || addr.slice(0, 10);
       setImpInfo({ addr, sym, name, type: tk.type || "CONTRACT", verified, isNft });
