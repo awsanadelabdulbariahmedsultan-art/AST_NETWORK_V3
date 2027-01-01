@@ -26,6 +26,11 @@ export default function SuperAppTabs({ client }) {
   const [slip, setSlip] = useState(1);
   const [showSlip, setShowSlip] = useState(false);
   const [fromNet, setFromNet] = useState("base");
+  const [nets, setNets] = useState(NETS);
+  const [cName, setCName] = useState("");
+  const [cId, setCId] = useState("");
+  const [cRpc, setCRpc] = useState("");
+  const [cSym, setCSym] = useState("ETH");
   const [toNet, setToNet] = useState("astnetwork");
   const [bAmt, setBAmt] = useState("10");
   const [saleId, setSaleId] = useState("1");
@@ -154,7 +159,7 @@ export default function SuperAppTabs({ client }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <input style={numInp} value={bAmt} onChange={(e) => setBAmt(e.target.value)} placeholder="0.0" />
               <select style={sel} value={fromNet} onChange={(e) => setFromNet(e.target.value)}>
-                {NETS.map((n) => <option key={n.id} value={n.id}>{n.n}</option>)}
+                {nets.map((n) => <option key={n.id} value={n.id}>{n.n}</option>)}
               </select>
             </div>
           </div>
@@ -166,7 +171,7 @@ export default function SuperAppTabs({ client }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ ...numInp, fontSize: 18, color: "#4ade80" }}>{(Number(bAmt || 0) * 0.9995).toFixed(4)} AST</div>
               <select style={sel} value={toNet} onChange={(e) => setToNet(e.target.value)}>
-                {NETS.map((n) => <option key={n.id} value={n.id}>{n.n}</option>)}
+                {nets.map((n) => <option key={n.id} value={n.id}>{n.n}</option>)}
               </select>
             </div>
           </div>
@@ -175,6 +180,16 @@ export default function SuperAppTabs({ client }) {
           </div>
           <button style={primary(true)} disabled>قريباً — بانتظار تمويل Warp Route</button>
           <button style={ghost} onClick={switchAst}>إضافة / تبديل AST Network في MetaMask</button>
+          <details style={{ marginTop: 10, fontSize: 12, color: "#94a3b8" }}>
+            <summary style={{ cursor: "pointer", color: "#f3cf65" }}>+ إضافة شبكة مخصّصة (Custom Network)</summary>
+            <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cName} onChange={(e) => setCName(e.target.value)} placeholder="اسم الشبكة (مثل Optimism)" />
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cId} onChange={(e) => setCId(e.target.value)} placeholder="Chain ID (مثل 10)" />
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cRpc} onChange={(e) => setCRpc(e.target.value)} placeholder="RPC URL (https://...)" />
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cSym} onChange={(e) => setCSym(e.target.value)} placeholder="العملة (مثل ETH)" />
+              <button style={ghost} onClick={async () => { if (!cId || !cRpc || !cName) return setMsg("أكمل الاسم و Chain ID و RPC"); const idNum = Number(cId); const key = "custom-" + idNum; if (!nets.some((x) => x.id === key)) setNets([...nets, { id: key, n: cName + " (" + idNum + ")" }]); setToNet(key); if (window.ethereum) { try { await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x" + idNum.toString(16), chainName: cName, nativeCurrency: { name: cSym || "ETH", symbol: cSym || "ETH", decimals: 18 }, rpcUrls: [cRpc] }] }); setMsg("تمت إضافة " + cName + " إلى القائمة و MetaMask ✅"); } catch (e) { setMsg(e?.message || "أُضيفت للقائمة فقط"); } } else setMsg("تمت إضافة " + cName + " للقائمة ✅"); }}>إضافة للقائمة و MetaMask</button>
+            </div>
+          </details>
           <details style={{ marginTop: 12, fontSize: 12, color: "#94a3b8" }}>
             <summary style={{ cursor: "pointer", color: "#cbd5e1" }}>التفاصيل التقنية والعقود</summary>
             <div style={{ marginTop: 8, lineHeight: 1.8 }}>
