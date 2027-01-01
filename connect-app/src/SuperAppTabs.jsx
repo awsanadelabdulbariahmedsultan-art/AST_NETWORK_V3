@@ -40,6 +40,9 @@ export default function SuperAppTabs({ client }) {
   const [cId, setCId] = useState("");
   const [cRpc, setCRpc] = useState("");
   const [cSym, setCSym] = useState("ETH");
+  const [qNet, setQNet] = useState("");
+  const [allDir, setAllDir] = useState([]);
+  const [found, setFound] = useState([]);
   const [saleId, setSaleId] = useState("1");
   const [buyAst, setBuyAst] = useState("10");
   const [newTok, setNewTok] = useState(ADEW);
@@ -96,6 +99,26 @@ export default function SuperAppTabs({ client }) {
     });
   }, "التبديل (Swap)");
 
+  const searchGlobal = async (val) => {
+    setQNet(val);
+    if (val.trim().length < 2) return setFound([]);
+    let list = allDir;
+    if (!list.length) {
+      try { const r = await fetch("https://chainid.network/chains.json"); list = await r.json(); setAllDir(list); } catch { return setMsg("تعذّر تحميل دليل الشبكات"); }
+    }
+    const ql = val.trim().toLowerCase();
+    setFound(list.filter((c) => (c.name || "").toLowerCase().includes(ql) || String(c.chainId) === ql).slice(0, 6));
+  };
+  const pickGlobal = async (c) => {
+    const rpc = (c.rpc || []).find((u) => u.startsWith("https://") && !u.includes("${"));
+    if (!rpc) return setMsg("لا يوجد RPC عام لهذه الشبكة");
+    const key = "custom-" + c.chainId;
+    if (!nets.some((x) => x.id === key)) setNets([...nets, { id: key, n: c.name + " (" + c.chainId + ")" }]);
+    setFromNet("astnetwork"); setToNet(key); setFound([]); setQNet("");
+    if (window.ethereum) {
+      try { await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x" + c.chainId.toString(16), chainName: c.name, nativeCurrency: c.nativeCurrency || { name: "ETH", symbol: "ETH", decimals: 18 }, rpcUrls: [rpc] }] }); setMsg("تمت إضافة " + c.name + " للقائمة و MetaMask ✅"); } catch (e) { setMsg(e?.message || "أُضيفت للقائمة فقط"); }
+    } else setMsg("تمت إضافة " + c.name + " للقائمة ✅");
+  };
   const addCustomNet = async () => {
     if (!cId || !cRpc || !cName) return setMsg("أكمل الاسم و Chain ID و RPC");
     const idNum = Number(cId);
@@ -194,8 +217,10 @@ export default function SuperAppTabs({ client }) {
           )}
 
           <details style={{ marginTop: 12, fontSize: 12, color: "#94a3b8" }}>
-            <summary style={{ cursor: "pointer", color: "#f3cf65" }}>+ إضافة شبكة مخصّصة (Custom Network)</summary>
+            <summary style={{ cursor: "pointer", color: "#f3cf65" }}>+ بحث / إضافة أي شبكة عالمية</summary>
             <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
+              <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={qNet} onChange={(e) => searchGlobal(e.target.value)} placeholder="ابحث بأي اسم أو Chain ID (مثل Avalanche أو 10)..." />
+              {found.map((c) => <button key={c.chainId} style={{ ...ghost, marginTop: 0, textAlign: "right" }} onClick={() => pickGlobal(c)}>+ {c.name} ({c.chainId})</button>)}
               <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cName} onChange={(e) => setCName(e.target.value)} placeholder="اسم الشبكة (مثل Optimism)" />
               <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cId} onChange={(e) => setCId(e.target.value)} placeholder="Chain ID (مثل 10)" />
               <input style={{ ...sel, width: "100%", boxSizing: "border-box" }} value={cRpc} onChange={(e) => setCRpc(e.target.value)} placeholder="RPC URL (https://...)" />
